@@ -199,8 +199,10 @@ def main_section():
     rb = DATA["robot"]
     out += ["", f"### {rb['name']} in numbers", "", f"_{rb['status']}_", "", "| | Value | Source |", "|---|---|---|"]
     out += [f"| {f['k']} | {md(f['v'])} | `{md(f['src'])}` |" for f in rb["facts"]]
-    out += ["", "### Errata: facts other pages got wrong", "", "| Where | Said | Actually | Source |", "|---|---|---|---|"]
-    out += [f"| {md(e['where'])} | {md(e['said'])} | {md(e['actually'])} | {md(e['src'])} |" for e in DATA["errata"]]
+    out += ["", "### Errata: facts other pages got wrong", "", "| Where | Said | Actually | Source | Status |", "|---|---|---|---|---|"]
+    for e in DATA["errata"]:
+        status = f"✅ [{md(e['fixed'])}]({e['fixed_url']})" if e.get("fixed_url") else (f"✅ {md(e['fixed'])}" if e.get("fixed") else "Open")
+        out.append(f"| {md(e['where'])} | {md(e['said'])} | {md(e['actually'])} | {md(e['src'])} | {status} |")
     out += ["", "### How they fit together", "", "```mermaid", "flowchart TB"]
     for r in DATA["repos"]:
         out.append(f'  {r["id"]}["{r["id"]}<br/>{LAYERS[r["layer"]]["name"]}"]')

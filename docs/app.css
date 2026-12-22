@@ -50,6 +50,11 @@ code { font-size: .85em; background: color-mix(in srgb, var(--paper) 70%, var(--
 .fact small { display: block; color: var(--muted); margin-top: .3rem; font-size: .78rem; }
 .err { background: var(--paper); border: 1px solid var(--line); border-left: 4px solid #C0392B; border-radius: 10px; padding: .8rem 1rem; margin-bottom: .8rem; }
 .err .said { text-decoration: line-through; color: var(--muted); }
+.err.fixed { border-left-color: #2E7D5B; }
+.err .tag { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; padding: .1rem .5rem; border-radius: 99px; margin-right: .3rem; }
+.err .tag.ok { background: #E6F4EE; color: #1E5E43; }
+.err .tag.open { background: #FBEAEA; color: #8E2A20; }
+.err .fixnote { color: #2E7D5B; }
 .hero-repo { border-radius: 18px; padding: 1.4rem 1.6rem; border: 1px solid; }
 .hero-repo .tag { font-size: .8rem; font-weight: 700; letter-spacing: .05em; }
 .analogy { font: italic 1.2rem/1.5 var(--serif); margin: .6rem 0; }

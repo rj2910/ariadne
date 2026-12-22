@@ -58,7 +58,9 @@
       "where": "Daedalus portal: Design page checkpoint for humanoid_streamlined",
       "said": "the $221 hardware estimate",
       "actually": "$221 is the tabletop arm's hardware list (HARDWARE in portal/src/data/project.ts), shown on the checkpoint for every robot. For the humanoid, the Build page lists $16,880.06 of known prices and says that is not the full cost. The checkpoint should read from the robot's own parts list (KNOWN_TOTAL in portal/src/data/humanoidParts.ts) and say it is partial.",
-      "src": "portal/src/pages/DesignPage.tsx line 493; portal/src/data/project.ts line 128; Build page, 'Parts to buy'"
+      "src": "portal/src/pages/DesignPage.tsx line 493; portal/src/data/project.ts line 128; Build page, 'Parts to buy'",
+      "fixed": "Fixed 2026-12-21 in rj2910/Daedalus PR #1 (merge 80d0f95): the checkpoint now shows $16,880.06 of known part prices for the humanoid, keeps $221 for the arm, and says other robots have no estimate yet.",
+      "fixed_url": "https://github.com/rj2910/Daedalus/pull/1"
     }
   ],
   "layers": [
@@ -290,7 +292,7 @@
         {"q": "What are the portal's four pages?", "a": "Understand, Design, Build, Train and deploy."},
         {"q": "What do the humanoid's known prices add up to?", "a": "$16,880.06 on the Build page (motors and servos $16,662), read 19 Dec 2026. Not the full cost."},
         {"q": "What is still unpriced?", "a": "Machined aluminium, steel pins, carbon, printed parts, battery, computer, boards, IMU, rods, e-stop, cables and covers."},
-        {"q": "Where does the Design checkpoint's $221 come from?", "a": "The tabletop arm's HARDWARE list in portal/src/data/project.ts. It is wrong for the humanoid."}
+        {"q": "Where does the Design checkpoint's $221 come from?", "a": "The tabletop arm's HARDWARE list in portal/src/data/project.ts. It was shown for every robot until PR #1 (21 Dec 2026); now each robot shows its own figure."}
       ],
       "quiz": [
         {"q": "What is the most expensive group of known parts?", "options": ["Screws", "Motors and servos", "Bearings"], "answer": 1},

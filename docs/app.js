@@ -36,7 +36,7 @@
     const rb = D.robot;
     const facts = rb.facts.map(f => `<div class="fact"><b>${esc(f.k)}</b>${esc(f.v)}<small>${esc(f.src)}</small></div>`).join('');
     const open = rb.open.map(o => `<li>${esc(o)}</li>`).join('');
-    const errata = D.errata.map(e => `<div class="err"><b>${esc(e.where)}</b><p class="said">${esc(e.said)}</p><p>${esc(e.actually)}</p><small class="muted">Source: ${esc(e.src)}</small></div>`).join('');
+    const errata = D.errata.map(e => `<div class="err${e.fixed ? ' fixed' : ''}"><span class="tag ${e.fixed ? 'ok' : 'open'}">${e.fixed ? 'Fixed' : 'Open'}</span> <b>${esc(e.where)}</b><p class="said">${esc(e.said)}</p><p>${esc(e.actually)}</p>${e.fixed ? `<p class="fixnote">${esc(e.fixed)}${e.fixed_url ? ` <a href="${esc(e.fixed_url)}">See the PR</a>.` : ''}</p>` : ''}<small class="muted">Source: ${esc(e.src)}</small></div>`).join('');
     return `<h1>${esc(rb.name)}</h1><p class="lede">${esc(rb.status)}</p>
       <div class="facts">${facts}</div>
       <h2>Still open</h2><ul>${open}</ul>

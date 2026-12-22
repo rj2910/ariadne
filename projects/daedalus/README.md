@@ -80,7 +80,7 @@ Machined aluminium, steel pins, carbon, printed parts, battery, computer, boards
 </details>
 <details><summary>Where does the Design checkpoint's $221 come from?</summary>
 
-The tabletop arm's HARDWARE list in portal/src/data/project.ts. It is wrong for the humanoid.
+The tabletop arm's HARDWARE list in portal/src/data/project.ts. It was shown for every robot until PR #1 (21 Dec 2026); now each robot shows its own figure.
 
 </details>
 <!-- ariadne:study:end -->
