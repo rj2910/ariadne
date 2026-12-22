@@ -4,7 +4,7 @@
 <text x="40" y="58" font-family="Georgia, 'Times New Roman', serif" font-size="40" font-weight="700" fill="#1E1B18">daedalus</text>
 <text x="788" y="50" text-anchor="end" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#8A3B5B">LAYER 8 · PRODUCT AND PIPELINE</text>
 <text font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#3A342E"><tspan x="40" y="92">The product: portal and pipeline from a description to a working robot</tspan></text>
-<text font-family="Georgia, 'Times New Roman', serif" font-size="17" font-style="italic" fill="#2A2520"><tspan x="40" y="146">Think of it as Daedalus's workshop. A customer walks in with a task and leaves</tspan><tspan x="40" y="170">with a robot.</tspan></text>
+<text font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#2A2520"><tspan x="40" y="146">Named after Daedalus, the craftsman of Greek myth. The repository is the workshop in which</tspan><tspan x="40" y="170">a customer's task becomes a robot.</tspan></text>
 <rect x="40" y="238" width="83" height="34" rx="8" fill="#fff" stroke="#8A3B5B" stroke-opacity=".5"/>
 <text x="82" y="260" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#1E1B18">Describe</text>
 <text x="132" y="261" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#8A3B5B">→</text>
@@ -16,5 +16,5 @@
 <text x="298" y="261" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#8A3B5B">→</text>
 <rect x="306.6" y="238" width="142" height="34" rx="8" fill="#fff" stroke="#8A3B5B" stroke-opacity=".5"/>
 <text x="378" y="260" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#1E1B18">Train and deploy</text>
-<text x="40" y="286" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#7A7268">github.com/rj2910/Daedalus · learn it in 15 min</text>
+<text x="40" y="286" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#7A7268">github.com/rj2910/Daedalus · Reading time 15 min</text>
 </svg>
