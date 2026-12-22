@@ -21,7 +21,7 @@
 
 **Repo:** [rj2910/theseus](https://github.com/rj2910/theseus) 🔒 (private: the link opens only for the owner)
 
-**Where it stands (2026-12-22):** Does: runs the full MuJoCo model at 1 kHz in motor space; S1 walks the 21 s course with every ankle crank capped at 52.5 N m, no faults. Still to come: simulation only, no hardware backend (kokalos), no real-time runtime, no separate stop process, no tracking policy for MIMIC.
+**Where it stands (2026-12-22):** Does: S1 and S2 both walk the 21 s course on the full MuJoCo model. The crank motors run their own PD inside kokalos's MIT frame (kp ≤ 500, kd ≤ 5, t_ff ±24 N m), and S2 walks 9.49 m at 500 Hz with every crank capped. Readings older than 15 ms (per motor) trip damping before kokalos cuts torque. Still to come: simulation only, no hardware backend, no real-time runtime, no separate stop process, no crank torque cap in training.
 
 ### In 30 seconds
 

@@ -21,7 +21,7 @@
 
 **Repo:** [rj2910/kokalos](https://github.com/rj2910/kokalos)
 
-**Where it stands (2026-12-22):** Does: drivers, watchdog and the ros2_control plugin build and pass their tests against a mock bus (use_mock=true). Still to come: not tested on hardware, not one real motor; the bench items (MIT ranges, start-up reads); agreeing joint space or motor space and the plugin name with icarus.
+**Where it stands (2026-12-22):** Does: drivers, watchdog and the kokalos_hardware/KokalosSystem plugin pass their tests against a mock bus. Motor space is agreed, with theseus owning the joint-to-motor mapping; crank angle limits and a 20 ms missed-reply cut-off are the backstop behind theseus's 15 ms damping. MIT limits per model in docs/myactuator_mit_limits.md (V4.4 firmware makes the t_ff range per motor). CI on Linux only. Still to come: not tested on hardware, not one real motor.
 
 ### In 30 seconds
 
@@ -49,7 +49,7 @@
 ### Where it lives today
 
 - `rj2910/kokalos: include/kokalos/ and src/ (MyActuator MIT CAN, Feetech STS, watchdog, bus load, mock buses)`
-- `ros2/kokalos_system.{hpp,cpp}: the kokalos/KokalosSystem ros2_control plugin`
+- `ros2/kokalos_system.{hpp,cpp}: the kokalos_hardware/KokalosSystem ros2_control plugin; docs/interface.md and docs/myactuator_mit_limits.md`
 - `tools/gen_ros2_control.py writes urdf/humanoid_streamlined.ros2_control.xml and config/mock_controllers.yaml`
 - `test/ (GoogleTest) and launch/mock_bringup.launch.py`
 

@@ -21,7 +21,7 @@
 
 **Repo:** [rj2910/knossos](https://github.com/rj2910/knossos)
 
-**Where it stands (2026-12-22):** Does: learned walking (S1, S2) and the planned-step walker; CI runs smoke training, sim2sim and the walker on a CPU, with the model fetched at a pinned commit. Still to come: a GPU run of knossos itself (run_on_pod.sh still clones Daedalus), the ONNX + sim2real.yaml export, PR #18's crank cap.
+**Where it stands (2026-12-22):** Does: learned walking (S1, S2) and the planned-step walker; export_sim2real.py writes policy.onnx, policy_contract.json and sim2real.yaml, checked with minos (v0.1.0) in CI, which is green. Still to come: a GPU run of knossos itself (run_on_pod.sh still clones Daedalus), retraining inside the MIT gains (Daedalus PR #24), PR #18's crank cap.
 
 ### In 30 seconds
 
