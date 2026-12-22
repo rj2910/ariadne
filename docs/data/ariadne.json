@@ -67,19 +67,23 @@
       "where": "icarus vs kokalos: ros2_control joints of the parallel ankles and waist",
       "said": "icarus: joint space (ankle_pitch_left/right, ankle_roll_left/right, waist_roll, waist_pitch), with an RSU transmission param per joint",
       "actually": "kokalos expects motor space (ankle_a_left/right, ankle_b_left/right, waist_a, waist_b), and ros2_control on Jazzy rejects a joint that is not in the URDF. One of the two has to change. The owner has not decided which yet.",
-      "src": "icarus icarus_description/ros2_control/humanoid_streamlined.ros2_control.xacro; kokalos urdf/humanoid_streamlined.ros2_control.xml and README, 'Findings for the rest of the family'"
+      "src": "icarus icarus_description/ros2_control/humanoid_streamlined.ros2_control.xacro; kokalos urdf/humanoid_streamlined.ros2_control.xml and README, 'Findings for the rest of the family'",
+      "fixed": "Fixed 2026-12-22: the owner chose motor space, with theseus owning the joint-to-motor mapping. icarus switched mock and real to motor space and added the crank joints to the URDF in rj2910/icarus b6498f6 (PR #1, merged eb07fc3).",
+      "fixed_url": "https://github.com/rj2910/icarus/pull/1"
     },
     {
       "where": "icarus vs kokalos: name of the real-hardware ros2_control plugin",
       "said": "icarus: kokalos_hardware/KokalosSystem (and kokalos_hardware/FeetechSystem for the hands), written as placeholders",
       "actually": "kokalos exports kokalos/KokalosSystem from the kokalos_hardware library, and has no separate FeetechSystem: the servos are inside KokalosSystem. icarus's hardware:=real would fail to load the plugin.",
-      "src": "icarus humanoid_streamlined.ros2_control.xacro lines 28 and 414; kokalos kokalos_hardware.xml"
+      "src": "icarus humanoid_streamlined.ros2_control.xacro lines 28 and 414; kokalos kokalos_hardware.xml",
+      "fixed": "Fixed 2026-12-22: kokalos now exports kokalos_hardware/KokalosSystem, and icarus's real mode uses kokalos's own <ros2_control> block with that name (rj2910/icarus b6498f6, PR #1, merged eb07fc3).",
+      "fixed_url": "https://github.com/rj2910/icarus/pull/1"
     },
     {
       "where": "Simulation gains vs the MyActuator MIT command range",
       "said": "kp up to 2000 N·m/rad on hip pitch and knee (the MJCF position actuators, copied into icarus's sim gains)",
-      "actually": "MyActuator's protocol prints one MIT range for all motors: kp 0-500, kd 0-5, feed-forward ±24 N·m. If it holds for every model, the sim gains can't be sent as they are. A bench measurement and the sim2real contract (minos) have to settle it.",
-      "src": "icarus icarus_bringup/config/humanoid_streamlined_gains.yaml; kokalos README, 'What the documents do not say' item 1; MyActuator Servo Motor Control Protocol V4.3, section 5"
+      "actually": "MyActuator's protocol prints one MIT range for all motors: kp 0-500, kd 0-5, feed-forward ±24 N·m. If it holds for every model, the sim gains can't be sent as they are. A bench measurement and the sim2real contract (minos) have to settle it. Since then: minos v0.2.0 enforces kp ≤ 500, kd ≤ 5 and t_ff ±24 N·m, and theseus fits every command into that frame. Daedalus PR #24 brings the training gains within the limits; it is open, not merged.",
+      "src": "icarus icarus_bringup/config/humanoid_streamlined_gains.yaml; kokalos README, 'What the documents do not say' item 1; MyActuator Servo Motor Control Protocol V4.3, section 5; minos spec/motor_limits.json (v0.2.1); kokalos docs/myactuator_mit_limits.md @ 66474e5; Daedalus PR #24"
     },
     {
       "where": "Daedalus: handoff/streamlined/HANDOFF.md, stress results",
@@ -142,8 +146,8 @@
       "url": "https://github.com/rj2910/minos",
       "title": "Typed contracts: robot spec, actuator spec, sim-to-real policy contract",
       "analogy": "King Minos the lawgiver. Every repo obeys the same written law, so the CAD, the simulator and the robot never disagree about a joint.",
-      "state": "Does: validates Daedalus's specs, catalog and corrections; checks a sim2real contract against the spec and its ONNX; generates the portal's types. Still to come: Daedalus and the portal use a pinned copy, not minos itself; knossos does not write sim2real.yaml yet.",
-      "today": ["rj2910/minos (v0.1.0): spec/robot-spec.schema.json, actuator.schema.json, corrections.schema.json, validate.py (from Daedalus, history kept)", "spec/sim2real.schema.json + spec/sim2real.py: the daedalus.policy_contract v1 (sim2real.yaml)", "types/*.d.ts: TypeScript types generated from the schemas", "examples/sim2real/: two real exports as YAML. The robot specs and the catalog stay in Daedalus; minos CI validates them"],
+      "state": "Does (v0.2.1): validates Daedalus's specs, catalog and corrections; checks a sim2real contract against the spec and its ONNX, and now against MyActuator's MIT ranges (kp ≤ 500, kd ≤ 5, t_ff ±24 N·m, from spec/motor_limits.json, V4.4 sources added); generates the portal's types. Daedalus uses minos v0.1.0 through a pinned copy (PR #19). Still to come: a bench test of the ranges; the current training gains fail the gains rule until Daedalus PR #24 lands.",
+      "today": ["rj2910/minos (v0.2.1): spec/robot-spec.schema.json, actuator.schema.json, corrections.schema.json, validate.py (from Daedalus, history kept)", "spec/sim2real.schema.json + spec/sim2real.py: the daedalus.policy_contract v1 (sim2real.yaml), with the gains rule", "spec/motor_limits.json: MyActuator MIT-mode ranges with their sources", "types/*.d.ts: TypeScript types generated from the schemas", "examples/sim2real/: two real exports as YAML. The robot specs and the catalog stay in Daedalus; minos CI validates them"],
       "learn_from": "harmonia, plus the K1's sim2real.yaml",
       "thirty": ["One versioned schema package that every stage reads and writes; its CI validates Daedalus's specs, catalog and corrections.", "sim2real.yaml is the policy contract export_policy.py already writes: joints by name in policy order, timing, default pose, kp and kd, action scale, observation layout, ONNX hash.", "Generates TypeScript types for the portal. The portal's hand-written types have already drifted (no biped_arms)."],
       "inside": ["Schema", "validate.py", "Generated types", "Contract checked against the ONNX at load"],
@@ -212,7 +216,7 @@
       "url": "https://github.com/rj2910/icarus",
       "title": "The humanoid_streamlined robot package: description, sim models, bringup",
       "analogy": "Icarus, the son Daedalus built wings for. This is the body itself, and the crash tests exist so it does not fall like him.",
-      "state": "Does: the URDF and MJCF load and match the spec in CI, and the mock-hardware launch runs on ROS 2 Jazzy. Still to come: the real plugin from kokalos (joint names and plugin name don't match yet), a model rebuild at 46.5 kg, finger motors, real gains.",
+      "state": "Does: the URDF and MJCF load and match the spec in CI; mock and real ros2_control are in motor space (ankle_a/b, waist_a/b, crank joints added to the URDF), and real runs on kokalos's kokalos_hardware/KokalosSystem, tested on its simulated buses. Still to come: crank joint limits (icarus PR #2, open); mujoco mode is still joint space; a model rebuild at 46.5 kg, finger motors, real gains.",
       "today": ["rj2910/icarus: icarus_description/ (URDF + xacro, MJCF and scene, 1250 meshes, the spec, config/joints.yaml)", "icarus_description/ros2_control/humanoid_streamlined.ros2_control.xacro: 31 joints, hardware:=mock|mujoco|real", "icarus_bringup/: one bringup launch, controllers at 1 kHz, sim gains, the gantry scene", "tools/check_models.py, generate.py, sync_from_daedalus.py. Models from Daedalus 60ce1dc"],
       "learn_from": "talos (K1)",
       "thirty": ["URDF and MJCF generated from the CAD in Daedalus, with masses and inertias from the parts. icarus re-imports them and never edits them.", "icarus_description and icarus_bringup: ros2_control for 31 joints in MIT mode, controllers at 1 kHz, a gantry scene and a mock-hardware launch.", "Same launch in sim, mock and real: only the hardware plugin changes."],
@@ -235,8 +239,8 @@
       "url": "https://github.com/rj2910/kokalos",
       "title": "Motor-bus drivers and the ros2_control hardware plugin",
       "analogy": "King Kokalos, who sheltered Daedalus and relayed every message from his palace. He carries signals to and from every muscle.",
-      "state": "Does: drivers, watchdog and the ros2_control plugin build and pass their tests against a mock bus (use_mock=true). Still to come: not tested on hardware, not one real motor; the bench items (MIT ranges, start-up reads); agreeing joint space or motor space and the plugin name with icarus.",
-      "today": ["rj2910/kokalos: include/kokalos/ and src/ (MyActuator MIT CAN, Feetech STS, watchdog, bus load, mock buses)", "ros2/kokalos_system.{hpp,cpp}: the kokalos/KokalosSystem ros2_control plugin", "tools/gen_ros2_control.py writes urdf/humanoid_streamlined.ros2_control.xml and config/mock_controllers.yaml", "test/ (GoogleTest) and launch/mock_bringup.launch.py"],
+      "state": "Does: drivers, watchdog and the kokalos_hardware/KokalosSystem plugin pass their tests against a mock bus. Motor space is agreed, with theseus owning the joint-to-motor mapping; crank angle limits and a 20 ms missed-reply cut-off are the backstop behind theseus's 15 ms damping. MIT limits per model in docs/myactuator_mit_limits.md (V4.4 firmware makes the t_ff range per motor). CI on Linux only. Still to come: not tested on hardware, not one real motor.",
+      "today": ["rj2910/kokalos: include/kokalos/ and src/ (MyActuator MIT CAN, Feetech STS, watchdog, bus load, mock buses)", "ros2/kokalos_system.{hpp,cpp}: the kokalos_hardware/KokalosSystem ros2_control plugin; docs/interface.md and docs/myactuator_mit_limits.md", "tools/gen_ros2_control.py writes urdf/humanoid_streamlined.ros2_control.xml and config/mock_controllers.yaml", "test/ (GoogleTest) and launch/mock_bringup.launch.py"],
       "learn_from": "hermes (DynamixelSDK) and iris (dynamixel_hardware_interface)",
       "thirty": ["C++ CAN driver for 23 MyActuator motors at 1 Mbit/s in MIT mode, so the PD loop runs inside the motor. The encoder matches the maker's printed example byte for byte.", "Feetech servo-bus driver for the 8 STS3250 (12 V) and 12 STS3032 (6 V), on separate lines.", "ros2_control plugin: torque off at start, sync to the measured pose, then enable with a gain ramp. A two-layer watchdog cuts torque."],
       "inside": ["CAN / servo packets", "Read state (500 Hz on a 6-motor line)", "ros2_control read/write", "Watchdog cuts torque"],
@@ -260,7 +264,7 @@
       "private": true,
       "title": "On-robot runtime: mode machine, policy runner, failsafes",
       "analogy": "Theseus, who walked into the maze and came back out. He runs the robot through the real world and always has a way back to safety.",
-      "state": "Does: runs the full MuJoCo model at 1 kHz in motor space; S1 walks the 21 s course with every ankle crank capped at 52.5 N m, no faults. Still to come: simulation only, no hardware backend (kokalos), no real-time runtime, no separate stop process, no tracking policy for MIMIC.",
+      "state": "Does: S1 and S2 both walk the 21 s course on the full MuJoCo model. The crank motors run their own PD inside kokalos's MIT frame (kp ≤ 500, kd ≤ 5, t_ff ±24 N m), and S2 walks 9.49 m at 500 Hz with every crank capped. Readings older than 15 ms (per motor) trip damping before kokalos cuts torque. Still to come: simulation only, no hardware backend, no real-time runtime, no separate stop process, no crank torque cap in training.",
       "today": ["rj2910/theseus: src/theseus/runtime.py, modes.py, guard.py, safety.py, robot.py, policy.py", "src/theseus/backends/mujoco.py (the full scene.xml model, no hardware)", "src/theseus/rsu.py (Daedalus engine/ankle/rsu.py, unchanged); contract.py from Daedalus PR #11's deploy/"],
       "learn_from": "talos runtime and kybernetes",
       "thirty": ["One loop with a fixed order: sense, decide, act, command. Policy at 50 Hz, motor commands at 1 kHz.", "Mode machine: Damping, ReadyPose, Walk or Mimic. Any fault latches into damping.", "Parallel ankle: plan in joint space, enforce limits in motor space, cap push-off at half of peak torque (52.5 N m per crank). S1 still walks with it."],
@@ -285,7 +289,7 @@
       "url": "https://github.com/rj2910/knossos",
       "title": "Simulation, walking controllers and RL training",
       "analogy": "Knossos, the palace that held the labyrinth. A place to practise a million falls where falling costs nothing.",
-      "state": "Does: learned walking (S1, S2) and the planned-step walker; CI runs smoke training, sim2sim and the walker on a CPU, with the model fetched at a pinned commit. Still to come: a GPU run of knossos itself (run_on_pod.sh still clones Daedalus), the ONNX + sim2real.yaml export, PR #18's crank cap.",
+      "state": "Does: learned walking (S1, S2) and the planned-step walker; export_sim2real.py writes policy.onnx, policy_contract.json and sim2real.yaml, checked with minos (v0.1.0) in CI, which is green. Still to come: a GPU run of knossos itself (run_on_pod.sh still clones Daedalus), retraining inside the MIT gains (Daedalus PR #24), PR #18's crank cap.",
       "today": ["rj2910/knossos: training/locomotion/ (train.py, env.py, robot.py, motors.py, skills.py, sim2sim.py, walk_checks.py, robots/*.toml, runpod/, results/)", "sim/walk_zmp.py + sim/walk_zmp_streamlined.json (planned-step walker)", "sim/fall_test.py, sim/capabilities.py, sim/streamlined_clips.py (falls and the 18 clips)", "tools/fetch_inputs.py pulls the robot model, spec and motor catalog (icarus, minos, iapyx) at a pinned commit"],
       "learn_from": "labyrinthos (Isaac Lab, K1 Velocity-Flat)",
       "thirty": ["Learned walking in MJX/Brax PPO: S1 walks 1.0 m/s; S2 (K1 ranges, 5-frame history, real motor limits) keeps every joint under rated speed and stays up in all 750 push runs.", "The planned-step (ZMP) walker is still here as the baseline: stays up at 0.5 m/s, falls at 0.8.", "A GPU run is one RTX 4090 pod with a hard cap: S1 cost about $0.72, S2 about $1.05 at $0.89/h. Weights never go into git."],

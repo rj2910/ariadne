@@ -21,7 +21,7 @@
 
 **Repo:** [rj2910/icarus](https://github.com/rj2910/icarus)
 
-**Where it stands (2026-12-22):** Does: the URDF and MJCF load and match the spec in CI, and the mock-hardware launch runs on ROS 2 Jazzy. Still to come: the real plugin from kokalos (joint names and plugin name don't match yet), a model rebuild at 46.5 kg, finger motors, real gains.
+**Where it stands (2026-12-22):** Does: the URDF and MJCF load and match the spec in CI; mock and real ros2_control are in motor space (ankle_a/b, waist_a/b, crank joints added to the URDF), and real runs on kokalos's kokalos_hardware/KokalosSystem, tested on its simulated buses. Still to come: crank joint limits (icarus PR #2, open); mujoco mode is still joint space; a model rebuild at 46.5 kg, finger motors, real gains.
 
 ### In 30 seconds
 
