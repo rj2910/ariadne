@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="720" viewBox="0 0 1000 720" role="img" aria-label="The Daedalus repo stack by layer">
+<rect width="1000" height="720" rx="18" fill="#F6F4F1"/>
+<text x="28" y="44" font-family="Georgia, 'Times New Roman', serif" font-size="26" font-weight="700" fill="#1E1B18">The Daedalus stack, from motors up</text>
+<text x="972" y="44" text-anchor="end" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#7A7268">each layer depends only on the ones below</text>
+<rect x="20" y="70" width="960" height="54" rx="10" fill="#EFEBF7" stroke="#5B4B8A" stroke-opacity=".3"/>
+<text x="44" y="104" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="700" fill="#5B4B8A">9</text>
+<text x="74" y="95" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1E1B18">Index and learning</text>
+<text x="74" y="113" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#4A443D">The map of everything. No robot code</text>
+<rect x="869" y="83" width="81" height="28" rx="14" fill="#fff" stroke="#5B4B8A"/>
+<text x="909.5" y="102" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#5B4B8A">ariadne</text>
+<rect x="20" y="132" width="960" height="54" rx="10" fill="#F7EBF0" stroke="#8A3B5B" stroke-opacity=".3"/>
+<text x="44" y="166" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="700" fill="#8A3B5B">8</text>
+<text x="74" y="157" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1E1B18">Product and pipeline</text>
+<text x="74" y="175" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#4A443D">Portal and orchestrator: describe, design, build, train</text>
+<rect x="860" y="145" width="90" height="28" rx="14" fill="#fff" stroke="#8A3B5B"/>
+<text x="905.0" y="164" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#8A3B5B">daedalus</text>
+<rect x="20" y="194" width="960" height="54" rx="10" fill="#FBEFE8" stroke="#B4532A" stroke-opacity=".3"/>
+<text x="44" y="228" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="700" fill="#B4532A">7</text>
+<text x="74" y="219" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1E1B18">Data and imitation</text>
+<text x="74" y="237" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#4A443D">Phone video to motions, teleop, datasets</text>
+<rect x="896" y="207" width="54" height="28" rx="14" fill="#fff" stroke="#B4532A" stroke-dasharray="4 3"/>
+<text x="923.0" y="226" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#B4532A">echo</text>
+<rect x="20" y="256" width="960" height="54" rx="10" fill="#FBF3E4" stroke="#A8741A" stroke-opacity=".3"/>
+<text x="44" y="290" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="700" fill="#A8741A">6</text>
+<text x="74" y="281" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1E1B18">Simulation and RL</text>
+<text x="74" y="299" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#4A443D">Train and test in MuJoCo, where falling is free</text>
+<rect x="869" y="269" width="81" height="28" rx="14" fill="#fff" stroke="#A8741A"/>
+<text x="909.5" y="288" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#A8741A">knossos</text>
+<rect x="20" y="318" width="960" height="54" rx="10" fill="#F1F5E3" stroke="#6B7F1E" stroke-opacity=".3"/>
+<text x="44" y="352" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="700" fill="#6B7F1E">5</text>
+<text x="74" y="343" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1E1B18">Runtime and safety</text>
+<text x="74" y="361" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#4A443D">On-robot loop: sense, decide, act, command</text>
+<rect x="869" y="331" width="81" height="28" rx="14" fill="#fff" stroke="#6B7F1E" stroke-dasharray="4 3"/>
+<text x="909.5" y="350" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#6B7F1E">theseus</text>
+<rect x="20" y="380" width="960" height="54" rx="10" fill="#E6F4EE" stroke="#2E7D5B" stroke-opacity=".3"/>
+<text x="44" y="414" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="700" fill="#2E7D5B">4</text>
+<text x="74" y="405" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1E1B18">Robot package</text>
+<text x="74" y="423" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#4A443D">URDF, MJCF, bringup and config for one robot</text>
+<rect x="878" y="393" width="72" height="28" rx="14" fill="#fff" stroke="#2E7D5B"/>
+<text x="914.0" y="412" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2E7D5B">icarus</text>
+<rect x="20" y="442" width="960" height="54" rx="10" fill="#E4F3F6" stroke="#1F7A8C" stroke-opacity=".3"/>
+<text x="44" y="476" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="700" fill="#1F7A8C">3</text>
+<text x="74" y="467" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1E1B18">Design tools</text>
+<text x="74" y="485" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#4A443D">CAD, strength checks, motor sizing, print kit, BOM</text>
+<rect x="887" y="455" width="63" height="28" rx="14" fill="#fff" stroke="#1F7A8C"/>
+<text x="918.5" y="474" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F7A8C">iapyx</text>
+<rect x="805" y="455" width="72" height="28" rx="14" fill="#fff" stroke="#1F7A8C"/>
+<text x="841.0" y="474" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F7A8C">perdix</text>
+<rect x="20" y="504" width="960" height="54" rx="10" fill="#E7EEF8" stroke="#2F5F9E" stroke-opacity=".3"/>
+<text x="44" y="538" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="700" fill="#2F5F9E">2</text>
+<text x="74" y="529" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1E1B18">Contracts</text>
+<text x="74" y="547" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#4A443D">Typed specs every other repo reads and writes</text>
+<rect x="887" y="517" width="63" height="28" rx="14" fill="#fff" stroke="#2F5F9E"/>
+<text x="918.5" y="536" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2F5F9E">minos</text>
+<rect x="20" y="566" width="960" height="54" rx="10" fill="#EAEBF7" stroke="#4A55A2" stroke-opacity=".3"/>
+<text x="44" y="600" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="700" fill="#4A55A2">1</text>
+<text x="74" y="591" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1E1B18">Motor bus</text>
+<text x="74" y="609" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#4A443D">CAN and servo-bus drivers, ros2_control plugin</text>
+<rect x="869" y="579" width="81" height="28" rx="14" fill="#fff" stroke="#4A55A2" stroke-dasharray="4 3"/>
+<text x="909.5" y="598" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#4A55A2">kokalos</text>
+<rect x="20" y="628" width="960" height="54" rx="10" fill="#F1F0EE" stroke="#5F5A54" stroke-opacity=".3"/>
+<text x="44" y="662" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="700" fill="#5F5A54">0</text>
+<text x="74" y="653" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1E1B18">Hardware</text>
+<text x="74" y="671" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#4A443D">MyActuator motors, Feetech servos, 7075 frame, battery, IMU</text>
+<text x="28" y="708" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#7A7268">Dashed: not written yet. Solid: exists today as a repo or a Daedalus folder.</text>
+</svg>

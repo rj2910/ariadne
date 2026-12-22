@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="300" viewBox="0 0 820 300" role="img" aria-label="perdix: Parametric CAD, strength checks and the print and machining kit">
+<rect width="820" height="300" rx="18" fill="#E4F3F6"/>
+<rect x="0" y="0" width="12" height="300" rx="6" fill="#1F7A8C"/>
+<text x="40" y="58" font-family="Georgia, 'Times New Roman', serif" font-size="40" font-weight="700" fill="#1E1B18">perdix</text>
+<text x="788" y="50" text-anchor="end" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#1F7A8C">LAYER 3 · DESIGN TOOLS</text>
+<text font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#3A342E"><tspan x="40" y="92">Parametric CAD, strength checks and the print and machining kit</tspan></text>
+<text font-family="Georgia, 'Times New Roman', serif" font-size="17" font-style="italic" fill="#2A2520"><tspan x="40" y="146">Think of it as Perdix, Daedalus's nephew, who invented the saw and the compass. He</tspan><tspan x="40" y="170">draws the bones and cuts them to size.</tspan></text>
+<rect x="40" y="238" width="128" height="34" rx="8" fill="#fff" stroke="#1F7A8C" stroke-opacity=".5"/>
+<text x="104" y="260" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#1E1B18">Parametric CAD</text>
+<text x="177" y="261" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1F7A8C">→</text>
+<rect x="185.60000000000002" y="238" width="202" height="34" rx="8" fill="#fff" stroke="#1F7A8C" stroke-opacity=".5"/>
+<text x="286" y="260" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#1E1B18">Clash check in 25+ poses</text>
+<text x="396" y="261" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1F7A8C">→</text>
+<rect x="405.20000000000005" y="238" width="135" height="34" rx="8" fill="#fff" stroke="#1F7A8C" stroke-opacity=".5"/>
+<text x="473" y="260" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#1E1B18">FE stress check</text>
+<text x="549" y="261" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1F7A8C">→</text>
+<text x="40" y="286" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#7A7268">a folder in Daedalus today · learn it in 20 min</text>
+</svg>

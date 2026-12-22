@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="300" viewBox="0 0 820 300" role="img" aria-label="knossos: Simulation, walking controllers and RL training">
+<rect width="820" height="300" rx="18" fill="#FBF3E4"/>
+<rect x="0" y="0" width="12" height="300" rx="6" fill="#A8741A"/>
+<text x="40" y="58" font-family="Georgia, 'Times New Roman', serif" font-size="40" font-weight="700" fill="#1E1B18">knossos</text>
+<text x="788" y="50" text-anchor="end" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#A8741A">LAYER 6 · SIMULATION AND RL</text>
+<text font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#3A342E"><tspan x="40" y="92">Simulation, walking controllers and RL training</tspan></text>
+<text font-family="Georgia, 'Times New Roman', serif" font-size="17" font-style="italic" fill="#2A2520"><tspan x="40" y="146">Think of it as Knossos, the palace that held the labyrinth. A place to practise a</tspan><tspan x="40" y="170">million falls where falling costs nothing.</tspan></text>
+<rect x="40" y="238" width="54" height="34" rx="8" fill="#fff" stroke="#A8741A" stroke-opacity=".5"/>
+<text x="67" y="260" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#1E1B18">MJCF</text>
+<text x="103" y="261" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#A8741A">→</text>
+<rect x="111.6" y="238" width="165" height="34" rx="8" fill="#fff" stroke="#A8741A" stroke-opacity=".5"/>
+<text x="194" y="260" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#1E1B18">Randomised training</text>
+<text x="285" y="261" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#A8741A">→</text>
+<rect x="294.2" y="238" width="165" height="34" rx="8" fill="#fff" stroke="#A8741A" stroke-opacity=".5"/>
+<text x="376" y="260" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#1E1B18">Evaluate (18 clips)</text>
+<text x="468" y="261" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#A8741A">→</text>
+<rect x="476.79999999999995" y="238" width="187" height="34" rx="8" fill="#fff" stroke="#A8741A" stroke-opacity=".5"/>
+<text x="570" y="260" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#1E1B18">Export ONNX + contract</text>
+<text x="40" y="286" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#7A7268">a folder in Daedalus today · learn it in 20 min</text>
+</svg>

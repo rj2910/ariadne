@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="300" viewBox="0 0 820 300" role="img" aria-label="theseus: On-robot runtime: mode machine, policy runner, failsafes">
+<rect width="820" height="300" rx="18" fill="#F1F5E3"/>
+<rect x="0" y="0" width="12" height="300" rx="6" fill="#6B7F1E"/>
+<text x="40" y="58" font-family="Georgia, 'Times New Roman', serif" font-size="40" font-weight="700" fill="#1E1B18">theseus</text>
+<text x="788" y="50" text-anchor="end" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#6B7F1E">LAYER 5 · RUNTIME AND SAFETY</text>
+<text font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#3A342E"><tspan x="40" y="92">On-robot runtime: mode machine, policy runner, failsafes</tspan></text>
+<text font-family="Georgia, 'Times New Roman', serif" font-size="17" font-style="italic" fill="#2A2520"><tspan x="40" y="146">Think of it as Theseus, who walked into the maze and came back out. He runs the</tspan><tspan x="40" y="170">robot through the real world and always has a way back to safety.</tspan></text>
+<rect x="40" y="238" width="142" height="34" rx="8" fill="#fff" stroke="#6B7F1E" stroke-opacity=".5"/>
+<text x="111" y="260" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#1E1B18">Validate sensors</text>
+<text x="191" y="261" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#6B7F1E">→</text>
+<rect x="200.4" y="238" width="113" height="34" rx="8" fill="#fff" stroke="#6B7F1E" stroke-opacity=".5"/>
+<text x="257" y="260" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#1E1B18">Mode machine</text>
+<text x="322" y="261" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#6B7F1E">→</text>
+<rect x="331.20000000000005" y="238" width="98" height="34" rx="8" fill="#fff" stroke="#6B7F1E" stroke-opacity=".5"/>
+<text x="380" y="260" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#1E1B18">Run policy</text>
+<text x="438" y="261" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#6B7F1E">→</text>
+<rect x="447.20000000000005" y="238" width="202" height="34" rx="8" fill="#fff" stroke="#6B7F1E" stroke-opacity=".5"/>
+<text x="548" y="260" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#1E1B18">Torque guard and command</text>
+<text x="40" y="286" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#7A7268">not written yet · learn it in 20 min</text>
+</svg>
