@@ -4,7 +4,7 @@
   const app = document.getElementById('app');
   const STORE = 'ariadne.cards.v1';
   const STATUS = { repo: 'its own repo', folder: 'a folder in Daedalus today', new: 'no GitHub repo yet' };
-  const PRIVATE_NOTE = 'Private: this link opens only for the owner.';
+  const PRIVATE_NOTE = 'Private repository: the link opens only for its owner.';
   let D, L, R;
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -13,7 +13,7 @@
   const layerOf = r => L[r.layer];
   const pill = r => { const l = layerOf(r); return `<a class="pill${r.status === 'new' ? ' new' : ''}" href="#/repo/${r.id}" style="border-color:${l.color};color:${l.color}" title="${esc(r.title)}">${r.id}</a>`; };
   const ghLink = r => r.url
-    ? `<a class="btn gh" href="${esc(r.url)}" rel="noopener"${r.private ? ` title="${PRIVATE_NOTE}"` : ''}>${esc(r.url.replace('https://github.com/', ''))} on GitHub</a>${r.private ? `<span class="tag private" title="${PRIVATE_NOTE}">🔒 Private</span>` : ''}`
+    ? `<a class="btn gh" href="${esc(r.url)}" rel="noopener"${r.private ? ` title="${PRIVATE_NOTE}"` : ''}>${esc(r.url.replace('https://github.com/', ''))} on GitHub</a>${r.private ? `<span class="tag private" title="${PRIVATE_NOTE}">Private</span>` : ''}`
     : '<span class="tag nogh">No GitHub repo yet</span>';
   const byLayer = () => [...D.layers].sort((a, b) => b.num - a.num);
 
@@ -30,7 +30,7 @@
     return `<h1>The thread through the Daedalus maze</h1>
       <p class="lede">A map of the repos behind the Daedalus <a href="#/robot">streamlined humanoid</a>, from the motors up. Click any repo. Each layer depends only on the layers below it.</p>
       <div class="stack" role="list">${stack}</div>
-      <p class="muted">Solid outline: its own GitHub repo. Dashed: no GitHub repo yet. Repo status as of ${esc(D.meta.repos_as_of)}.</p>
+      <p class="muted">${D.repos.some(r => r.status === 'new') ? 'Solid outline: its own GitHub repo. Dashed: no GitHub repo yet. ' : ''}Repo status as of ${esc(D.meta.repos_as_of)}.</p>
       <h2>The robot as a body</h2>
       <table><thead><tr><th>Body part</th><th>What it does</th><th>Repo</th></tr></thead><tbody>${body}</tbody></table>
       <h2>Learning paths</h2><div class="grid">${paths}</div>`;
@@ -41,7 +41,9 @@
     const facts = rb.facts.map(f => `<div class="fact"><b>${esc(f.k)}</b>${esc(f.v)}<small>${esc(f.src)}</small></div>`).join('');
     const open = rb.open.map(o => `<li>${esc(o)}</li>`).join('');
     const errata = D.errata.map(e => `<div class="err${e.fixed ? ' fixed' : ''}"><span class="tag ${e.fixed ? 'ok' : 'open'}">${e.fixed ? 'Fixed' : 'Open'}</span> <b>${esc(e.where)}</b><p class="said">${esc(e.said)}</p><p>${esc(e.actually)}</p>${e.fixed ? `<p class="fixnote">${esc(e.fixed)}${e.fixed_url ? ` <a href="${esc(e.fixed_url)}">See the PR</a>.` : ''}</p>` : ''}<small class="muted">Source: ${esc(e.src)}</small></div>`).join('');
+    const m = D.meta;
     return `<h1>${esc(rb.name)}</h1><p class="lede">${esc(rb.status)}</p>
+      <p class="muted">Facts read from <code>rj2910/Daedalus</code> at <code>${esc(m.source_commit)}</code> (branch <code>${esc(m.source_branch)}</code>) and the live portal on ${esc(m.as_of)}.</p>
       <div class="facts">${facts}</div>
       <h2>Still open</h2><ul>${open}</ul>
       <h2 id="errata">Errata: facts other pages got wrong</h2>${errata}`;
@@ -64,7 +66,7 @@
       <h2>In 30 seconds</h2><ul>${r.thirty.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
       <h2>Terms you need</h2><table><tbody>${r.terms.map(t => `<tr><td><b>${esc(t.t)}</b></td><td>${esc(t.d)}</td></tr>`).join('')}</tbody></table>
       <h2>Connects to</h2><ul>${down.map(k => link(...k)).join('')}${up.map(k => link(...k)).join('') || ''}</ul>
-      <div class="grid"><div class="card"><h3>Where it lives today</h3><ul>${r.today.map(p => `<li><code>${esc(p)}</code></li>`).join('')}</ul></div>
+      <div class="grid"><div class="card"><h3>Contents</h3><ul>${r.today.map(p => `<li><code>${esc(p)}</code></li>`).join('')}</ul></div>
       <div class="card"><h3>Open these first</h3><ul>${r.open_first.map(p => `<li><code>${esc(p)}</code></li>`).join('')}</ul><p class="muted">Learn from: ${esc(r.learn_from)}</p></div></div>`;
   }
 
@@ -164,7 +166,7 @@
   fetch('data/ariadne.json').then(r => r.json()).then(data => {
     D = data; L = Object.fromEntries(D.layers.map(l => [l.key, l])); R = Object.fromEntries(D.repos.map(r => [r.id, r]));
     const m = D.meta;
-    document.getElementById('banner').innerHTML = `<b>Iteration ${m.iteration}.</b> The streamlined humanoid is designed and checked in simulation only; nothing has been built. Facts from <code>rj2910/Daedalus</code> branch <code>${esc(m.source_branch)}</code>, read ${esc(m.as_of)}. See the <a href="#/robot">errata</a>.`;
+    document.getElementById('banner').textContent = m.note;
     document.getElementById('foot').innerHTML = `ariadne · <a href="${esc(m.repo)}">source</a> · <a href="${esc(m.daedalus_repo)}">Daedalus</a> · inspired by <a href="https://github.com/mkchoithani/pantheon">pantheon</a>`;
     window.addEventListener('hashchange', route);
     route();

@@ -62,5 +62,5 @@
 <text x="44" y="662" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="700" fill="#5F5A54">0</text>
 <text x="74" y="653" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1E1B18">Hardware</text>
 <text x="74" y="671" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#4A443D">MyActuator motors, Feetech servos, 7075 frame, battery, IMU</text>
-<text x="28" y="708" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#7A7268">Solid: its own GitHub repo. Dashed: no GitHub repo yet. Repo status as of 2026-12-22.</text>
+<text x="28" y="708" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#7A7268">Repo status as of 2026-12-22.</text>
 </svg>
