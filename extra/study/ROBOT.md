@@ -12,14 +12,14 @@ Designed and checked in simulation only. No physical unit has been built. Robot 
 | | Value | Source |
 |---|---|---|
 | Height | 1320 mm | `spec/examples/humanoid_streamlined.robot.json` |
-| Mass | 46.5 kg estimated (budget 38 kg); 48.4 kg including all allowances, the figure used by the motor check | `spec estimates; handoff/streamlined/HANDOFF.md` |
+| Mass | 45.3 kg estimated (budget 38 kg); 47.3 kg as the sum of parts, the figure used by the motor check | `spec estimates; engine/sizing/out/humanoid_streamlined.sizing.json (iapyx)` |
 | Joints | 31 motorised body joints; 61 revolute joints in the model (fingers coupled); 12 finger servos | `HANDOFF.md; design page` |
 | Motors | 23 MyActuator (4 X10-200, 2 RH-25, 8 X8-120, 5 X6-60, 4 X4-36-L) + 8 Feetech STS3250 (12 V) + 12 STS3032 (6 V) | `docs/plans/STREAMLINED_ORDER_LIST.md; Build page` |
 | Frame | Aluminium 7075-T6, 69 CNC parts (pelvis, brackets, rings, cranks, feet, wrists, pulleys) | `Build page, Have it made` |
 | Carbon | Tubes in the thighs and forearms; plates for the shin channels and the electronics tray | `Build page` |
 | Printed | PA12-CF: torso, back, head, palms, fingers (37 parts, about 0.94 kg). The back panel is load-bearing | `Build page, steps 25 and 43` |
 | Ankle | Parallel RSU ankle, two X8-120 motors per shank | `engine/ankle/rsu.py` |
-| Torque | All 31 joints pass 1.5x. Smallest margins: knee 1.503x, wrist pitch 1.72x, hip roll 1.73x | `engine/sizing/out/humanoid_streamlined.sizing.json` |
+| Torque | All 31 joints pass 1.5x. Smallest margins: knee 1.562x, wrist pitch 1.71x, hip roll 1.76x | `engine/sizing/out/humanoid_streamlined.sizing.json (iapyx, synced to Daedalus main 6bc34b4)` |
 | Power and buses | About 48 V battery (never above 55 V); CAN at 1 Mbit/s for 23 motors; 12 V and 6 V servo buses. X4-36-L motors are rated for 24 V and must be speed-limited on 48 V | `Build page, Connection plan` |
 | Electronics | Placeholder parts only: battery 1.4 kg, driver board, computer 0.35 kg, IMU. No models have been selected. The Build page names examples (Jetson Orin Nano Super, Waveshare USB-CAN-B, BNO085), none of them tested | `spec parts; Build page, Not chosen yet` |
 | Known cost | $16,880.06 in known prices (motors and servos $16,662). This is not the full cost: machined, carbon and printed parts, battery, computer, boards, cables and covers are not yet priced | `Build page, Parts to buy, prices read 19 Dec 2026` |
@@ -34,5 +34,5 @@ Designed and checked in simulation only. No physical unit has been built. Robot 
 - Servo outputs require the 25-tooth spline or the manufacturer's horn
 - No 6 V or 12 V supply, fuses, wire sizes or cable routes have been defined
 - The covers are a design preview: clearance, wall thickness and fixings have not been checked
-- The knee is at 1.503x against a 1.5x target: mass must be removed before any is added
+- The knee is at 1.562x against a 1.5x target: mass must be removed before any is added
 - Nothing has been verified on real hardware: prices, cooling, wiring, bearings, fatigue

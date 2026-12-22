@@ -13,7 +13,7 @@ Design and Build pages. This version corrects two rows of pantheon's comparison;
 | | **K1 (ROBOTIS AI Sapiens)** | **Daedalus humanoid_streamlined** |
 |---|---|---|
 | Status | Physical robot close to launch; software public | **Designed and checked in simulation only; not built** |
-| Height / mass | 1.355 m / 35 kg | 1.32 m / 46.5 kg (budget 38 kg) |
+| Height / mass | 1.355 m / 35 kg | 1.32 m / 45.3 kg estimated (budget 38 kg; Daedalus main, 22 Dec 2026) |
 | Body joints | 23: legs 6+6, arms 5+5, waist 1 | **31**: adds a 3-axis waist, 3-axis wrists and a 2-axis neck |
 | Hands | Not motorised | 12 STS3032 servos in the palms; finger drive not yet designed |
 | Ankle | Two separate joints | Parallel RSU ankle, two X8-120 per shank |

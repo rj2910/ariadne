@@ -47,6 +47,7 @@
 ### Contents
 
 - `rj2910/echo: src/echo/clip.py (echo.motion_clip v1), retarget.py, check.py, lerobot.py`
+- `Robot model and joint table from icarus v0.1.0: icarus_description/mujoco/scene.xml is loaded at run time`
 - `docs/clip-format.md: joints in spec order, fps, pelvis root pose, spec limits`
 - `src/echo/video.py (echo-landmarks) and tools/fetch_model.py: MediaPipe Pose Landmarker heavy (30.7 MB, Apache-2.0, SHA-256 checked); tools/render_clip.py`
 

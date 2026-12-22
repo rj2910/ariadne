@@ -48,7 +48,7 @@
 
 ### Contents
 
-- `rj2910/icarus: icarus_description/ (URDF + xacro, MJCF and scene, 1250 meshes, the spec, config/joints.yaml)`
+- `rj2910/icarus (v0.1.0): icarus_description/ (URDF + xacro, MJCF and scene, 1250 meshes, the spec, config/joints.yaml)`
 - `icarus_description/ros2_control/humanoid_streamlined.ros2_control.xacro: 31 joints, hardware:=mock|mujoco|real`
 - `icarus_bringup/: one bringup launch, controllers at 1 kHz, sim gains, the gantry scene`
 - `tools/check_models.py, generate.py, sync_from_daedalus.py. Models from Daedalus 60ce1dc`
@@ -67,7 +67,7 @@ Expand each question to reveal the answer.
 
 <details><summary>What are the streamlined humanoid's height and mass?</summary>
 
-1320 mm, 46.5 kg estimated (budget 38 kg).
+1320 mm, 45.3 kg estimated (budget 38 kg).
 
 </details>
 <details><summary>How many body joints and model joints are there?</summary>

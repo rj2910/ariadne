@@ -17,11 +17,11 @@
 
 **Repository:** [rj2910/iapyx](https://github.com/rj2910/iapyx)
 
-**Status as of 2026-12-22:** Delivered: sizing of all 31 joints (all pass 1.5x; knee 1.503x), with CI failing if a margin changes. Outstanding: gains from reflected inertia (no gains module yet); sizing changes still land in Daedalus first, and PR #18's pose changes arrive at the next sync.
+**Status as of 2026-12-22:** Delivered: sizing of all 31 joints, synced to Daedalus main 6bc34b4 (iapyx PR #1): all pass 1.5x, the knee is smallest at 1.562x, and CI fails if a margin changes. Outstanding: gains from reflected inertia (no gains module yet); sizing changes still land in Daedalus first and reach iapyx at the next sync.
 
 ### Summary
 
-- Simulates 40,002 realistic poses and checks that every joint has 1.5x the rated torque it needs.
+- Sweeps up to 100,000 poses plus named realistic ones, and checks that every joint has 1.5x the rated torque it needs.
 - The catalog is intended to be the single source of truth: rotor inertia, torque constant, peak and rated torque, limits.
 - Planned but not yet implemented: PD gains from reflected inertia, kp = J times omega squared, kd = 2 zeta J omega.
 
@@ -45,9 +45,9 @@
 
 ### Contents
 
-- `rj2910/iapyx (v0.1.0): engine/sizing/ (sizing.py, size.py, poses, overrides, out/)`
+- `rj2910/iapyx (main; v0.1.0 is the first split): engine/sizing/ (sizing.py, size.py, poses, overrides, out/)`
 - `actuators/catalog.json with sources and actuators/README.md`
-- `tools/check_margins.py (CI: every joint >= 1.5x, knee 1.503x) and tools/sync_from_daedalus.py`
+- `tools/check_margins.py (CI: every joint >= 1.5x, knee 1.562x) and tools/sync_from_daedalus.py (default: Daedalus main)`
 
 **Reference model:** K1's k1.xml gain recipe
 
@@ -63,7 +63,7 @@ Expand each question to reveal the answer.
 
 <details><summary>Which joint has the smallest margin?</summary>
 
-The knee: 1.503x against a 1.5x target.
+The knee: 1.562x against a 1.5x target (38.4 of 60 N.m rated).
 
 </details>
 <details><summary>Which motors drive the hip pitch and knee?</summary>
@@ -73,7 +73,7 @@ MyActuator RMD-X10-P20-200-E (V4.1), 60 N.m rated.
 </details>
 <details><summary>Why does hip roll use an RH-25?</summary>
 
-It needs about 62.6 N.m; the RH-25 harmonic gives 108 N.m rated (1.73x). An X10-200 would not meet 1.5x.
+It needs about 61.4 N.m; the RH-25 harmonic gives 108 N.m rated (1.76x). An X10-200 would not meet 1.5x.
 
 </details>
 <details><summary>How should PD gains be set?</summary>

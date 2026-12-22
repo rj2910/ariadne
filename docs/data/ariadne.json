@@ -17,14 +17,14 @@
     "status": "Designed and checked in simulation only. No physical unit has been built.",
     "facts": [
       {"k": "Height", "v": "1320 mm", "src": "spec/examples/humanoid_streamlined.robot.json"},
-      {"k": "Mass", "v": "46.5 kg estimated (budget 38 kg); 48.4 kg including all allowances, the figure used by the motor check", "src": "spec estimates; handoff/streamlined/HANDOFF.md"},
+      {"k": "Mass", "v": "45.3 kg estimated (budget 38 kg); 47.3 kg as the sum of parts, the figure used by the motor check", "src": "spec estimates; engine/sizing/out/humanoid_streamlined.sizing.json (iapyx)"},
       {"k": "Joints", "v": "31 motorised body joints; 61 revolute joints in the model (fingers coupled); 12 finger servos", "src": "HANDOFF.md; design page"},
       {"k": "Motors", "v": "23 MyActuator (4 X10-200, 2 RH-25, 8 X8-120, 5 X6-60, 4 X4-36-L) + 8 Feetech STS3250 (12 V) + 12 STS3032 (6 V)", "src": "docs/plans/STREAMLINED_ORDER_LIST.md; Build page"},
       {"k": "Frame", "v": "Aluminium 7075-T6, 69 CNC parts (pelvis, brackets, rings, cranks, feet, wrists, pulleys)", "src": "Build page, Have it made"},
       {"k": "Carbon", "v": "Tubes in the thighs and forearms; plates for the shin channels and the electronics tray", "src": "Build page"},
       {"k": "Printed", "v": "PA12-CF: torso, back, head, palms, fingers (37 parts, about 0.94 kg). The back panel is load-bearing", "src": "Build page, steps 25 and 43"},
       {"k": "Ankle", "v": "Parallel RSU ankle, two X8-120 motors per shank", "src": "engine/ankle/rsu.py"},
-      {"k": "Torque", "v": "All 31 joints pass 1.5x. Smallest margins: knee 1.503x, wrist pitch 1.72x, hip roll 1.73x", "src": "engine/sizing/out/humanoid_streamlined.sizing.json"},
+      {"k": "Torque", "v": "All 31 joints pass 1.5x. Smallest margins: knee 1.562x, wrist pitch 1.71x, hip roll 1.76x", "src": "engine/sizing/out/humanoid_streamlined.sizing.json (iapyx, synced to Daedalus main 6bc34b4)"},
       {"k": "Power and buses", "v": "About 48 V battery (never above 55 V); CAN at 1 Mbit/s for 23 motors; 12 V and 6 V servo buses. X4-36-L motors are rated for 24 V and must be speed-limited on 48 V", "src": "Build page, Connection plan"},
       {"k": "Electronics", "v": "Placeholder parts only: battery 1.4 kg, driver board, computer 0.35 kg, IMU. No models have been selected. The Build page names examples (Jetson Orin Nano Super, Waveshare USB-CAN-B, BNO085), none of them tested", "src": "spec parts; Build page, Not chosen yet"},
       {"k": "Known cost", "v": "$16,880.06 in known prices (motors and servos $16,662). This is not the full cost: machined, carbon and printed parts, battery, computer, boards, cables and covers are not yet priced", "src": "Build page, Parts to buy, prices read 19 Dec 2026"},
@@ -38,7 +38,7 @@
       "Servo outputs require the 25-tooth spline or the manufacturer's horn",
       "No 6 V or 12 V supply, fuses, wire sizes or cable routes have been defined",
       "The covers are a design preview: clearance, wall thickness and fixings have not been checked",
-      "The knee is at 1.503x against a 1.5x target: mass must be removed before any is added",
+      "The knee is at 1.562x against a 1.5x target: mass must be removed before any is added",
       "Nothing has been verified on real hardware: prices, cooling, wiring, bearings, fatigue"
     ]
   },
@@ -82,7 +82,7 @@
     {
       "where": "Simulation gains vs the MyActuator MIT command range",
       "said": "kp up to 2000 N·m/rad on hip pitch and knee (the MJCF position actuators, copied into icarus's sim gains)",
-      "actually": "MyActuator's protocol specifies a single MIT range for all motors: kp 0-500, kd 0-5, feed-forward ±24 N·m. If this range applies to every model, the simulation gains cannot be sent unchanged. A bench measurement and the sim2real contract (minos) are required to resolve it. Subsequent progress: minos v0.2.0 enforces kp ≤ 500, kd ≤ 5 and t_ff ±24 N·m, and theseus fits every command within that frame. Daedalus PR #24 brings the training gains within the limits; it is open and not yet merged.",
+      "actually": "MyActuator's protocol specifies a single MIT range for all motors: kp 0-500, kd 0-5, feed-forward ±24 N·m. If this range applies to every model, the simulation gains cannot be sent unchanged. A bench measurement and the sim2real contract (minos) are required to resolve it. Subsequent progress: minos v0.2.0 enforces kp ≤ 500, kd ≤ 5 and t_ff ±24 N·m, and theseus fits every command within that frame. Daedalus PR #24, merged on 22 Dec, brings the training gains within the limits. Still open: icarus's simulation gains, where 19 joints exceed the range (listed as exceed_mit_range in its gains file); the fix belongs to iapyx, on the bench.",
       "src": "icarus icarus_bringup/config/humanoid_streamlined_gains.yaml; kokalos README, 'What the documents do not say' item 1; MyActuator Servo Motor Control Protocol V4.3, section 5; minos spec/motor_limits.json (v0.2.1); kokalos docs/myactuator_mit_limits.md @ 66474e5; Daedalus PR #24"
     },
     {
@@ -146,8 +146,8 @@
       "url": "https://github.com/rj2910/minos",
       "title": "Typed contracts: robot spec, actuator spec, sim-to-real policy contract",
       "analogy": "Named after King Minos, the lawgiver of Crete. The repository holds the shared rules that every other repository follows, so that the CAD, the simulator and the robot agree on every joint.",
-      "state": "Delivered (v0.2.1): validation of Daedalus's specs, catalog and corrections; checks of a sim2real contract against the spec and its ONNX, and against MyActuator's MIT ranges (kp ≤ 500, kd ≤ 5, t_ff ±24 N·m, from spec/motor_limits.json, with V4.4 sources added); generation of the portal's types. Daedalus uses minos v0.1.0 through a pinned copy (PR #19). Outstanding: a bench test of the ranges; the current training gains fail the gains rule until Daedalus PR #24 is merged.",
-      "today": ["rj2910/minos (v0.2.1): spec/robot-spec.schema.json, actuator.schema.json, corrections.schema.json, validate.py (from Daedalus, history kept)", "spec/sim2real.schema.json + spec/sim2real.py: the daedalus.policy_contract v1 (sim2real.yaml), with the gains rule", "spec/motor_limits.json: MyActuator MIT-mode ranges with their sources", "types/*.d.ts: TypeScript types generated from the schemas", "examples/sim2real/: two real exports as YAML. The robot specs and the catalog remain in Daedalus; minos CI validates them"],
+      "state": "Delivered (v0.4.0): validation of Daedalus's specs, catalog and corrections; the policy-contract loader (minos.contract), installable as a Python package; checks of a sim2real contract against the spec, its ONNX and MyActuator's MIT ranges (kp ≤ 500, kd ≤ 5, t_ff ±24 N·m, from spec/motor_limits.json), now including linkage motors such as the RSU cranks; the portal's types. Daedalus pins v0.4.0 and knossos v0.3.0. Outstanding: a bench test of the MIT ranges.",
+      "today": ["rj2910/minos (v0.4.0): spec/robot-spec.schema.json, actuator.schema.json, corrections.schema.json, validate.py (from Daedalus, history kept)", "spec/sim2real.schema.json + spec/sim2real.py: the daedalus.policy_contract v1 (sim2real.yaml), with the gains rule", "spec/motor_limits.json: MyActuator MIT-mode ranges with their sources", "minos/contract.py: the policy-contract loader (from Daedalus deploy/contract.py), pinned by theseus and knossos", "types/*.d.ts: TypeScript types generated from the schemas", "examples/sim2real/: two real exports as YAML. The robot specs and the catalog remain in Daedalus; minos CI validates them"],
       "learn_from": "harmonia, plus the K1's sim2real.yaml",
       "thirty": ["A single versioned schema package that every stage reads and writes; its CI validates Daedalus's specs, catalog and corrections.", "sim2real.yaml is the policy contract that export_policy.py already writes: joints by name in policy order, timing, default pose, kp and kd, action scale, observation layout and ONNX hash.", "Generates TypeScript types for the portal. The portal's hand-written types are already out of date (no biped_arms)."],
       "inside": ["Schema", "validate.py", "Generated types", "Contract checked against the ONNX at load time"],
@@ -185,7 +185,7 @@
       ],
       "quiz": [
         {"q": "Is the streamlined humanoid fully 3D-printed?", "options": ["Yes, all PA12-CF", "No: machined aluminium frame, carbon tubes, printed torso and covers", "No: all steel"], "answer": 1},
-        {"q": "Before adding mass in the CAD, what must be checked?", "options": ["The knee margin, which is at 1.503x", "The total screw count", "Nothing"], "answer": 0}
+        {"q": "Before adding mass in the CAD, what must be checked?", "options": ["The knee margin, which is at 1.562x", "The total screw count", "Nothing"], "answer": 0}
       ]
     },
     {
@@ -193,21 +193,21 @@
       "url": "https://github.com/rj2910/iapyx",
       "title": "Motor sizing, the actuator catalog and gains derived from the motors",
       "analogy": "Named after Iapyx, the physician of classical myth. The repository assesses the capacity of every joint before it is loaded.",
-      "state": "Delivered: sizing of all 31 joints (all pass 1.5x; knee 1.503x), with CI failing if a margin changes. Outstanding: gains from reflected inertia (no gains module yet); sizing changes still land in Daedalus first, and PR #18's pose changes arrive at the next sync.",
-      "today": ["rj2910/iapyx (v0.1.0): engine/sizing/ (sizing.py, size.py, poses, overrides, out/)", "actuators/catalog.json with sources and actuators/README.md", "tools/check_margins.py (CI: every joint >= 1.5x, knee 1.503x) and tools/sync_from_daedalus.py"],
+      "state": "Delivered: sizing of all 31 joints, synced to Daedalus main 6bc34b4 (iapyx PR #1): all pass 1.5x, the knee is smallest at 1.562x, and CI fails if a margin changes. Outstanding: gains from reflected inertia (no gains module yet); sizing changes still land in Daedalus first and reach iapyx at the next sync.",
+      "today": ["rj2910/iapyx (main; v0.1.0 is the first split): engine/sizing/ (sizing.py, size.py, poses, overrides, out/)", "actuators/catalog.json with sources and actuators/README.md", "tools/check_margins.py (CI: every joint >= 1.5x, knee 1.562x) and tools/sync_from_daedalus.py (default: Daedalus main)"],
       "learn_from": "K1's k1.xml gain recipe",
-      "thirty": ["Simulates 40,002 realistic poses and checks that every joint has 1.5x the rated torque it needs.", "The catalog is intended to be the single source of truth: rotor inertia, torque constant, peak and rated torque, limits.", "Planned but not yet implemented: PD gains from reflected inertia, kp = J times omega squared, kd = 2 zeta J omega."],
+      "thirty": ["Sweeps up to 100,000 poses plus named realistic ones, and checks that every joint has 1.5x the rated torque it needs.", "The catalog is intended to be the single source of truth: rotor inertia, torque constant, peak and rated torque, limits.", "Planned but not yet implemented: PD gains from reflected inertia, kp = J times omega squared, kd = 2 zeta J omega."],
       "inside": ["Poses", "Torque per joint", "Match catalog with margin", "Gains and limits out"],
       "terms": [{"t": "Torque margin", "d": "Rated torque divided by the torque the joint needs. Target 1.5x."}, {"t": "Armature", "d": "The motor rotor's inertia seen at the joint, multiplied by the gear ratio squared."}],
       "open_first": ["engine/sizing/out/humanoid_streamlined.sizing.json", "actuators/catalog.json", "tools/check_margins.py"],
       "cards": [
-        {"q": "Which joint has the smallest margin?", "a": "The knee: 1.503x against a 1.5x target."},
+        {"q": "Which joint has the smallest margin?", "a": "The knee: 1.562x against a 1.5x target (38.4 of 60 N.m rated)."},
         {"q": "Which motors drive the hip pitch and knee?", "a": "MyActuator RMD-X10-P20-200-E (V4.1), 60 N.m rated."},
-        {"q": "Why does hip roll use an RH-25?", "a": "It needs about 62.6 N.m; the RH-25 harmonic gives 108 N.m rated (1.73x). An X10-200 would not meet 1.5x."},
+        {"q": "Why does hip roll use an RH-25?", "a": "It needs about 61.4 N.m; the RH-25 harmonic gives 108 N.m rated (1.76x). An X10-200 would not meet 1.5x."},
         {"q": "How should PD gains be set?", "a": "From reflected inertia: kp = J w^2, kd = 2 zeta J w (K1 uses 10 Hz and zeta 2)."}
       ],
       "quiz": [
-        {"q": "Which mass does the sizing use?", "options": ["46.4 kg estimate", "48.4 kg sum of parts with allowances", "38 kg budget"], "answer": 1},
+        {"q": "Which mass does the sizing use?", "options": ["45.3 kg estimate", "47.3 kg sum of parts", "38 kg budget"], "answer": 1},
         {"q": "What must hold for every joint?", "options": ["Margin of at least 1.5x", "Margin of at least 3x", "Any margin"], "answer": 0}
       ]
     },
@@ -217,14 +217,14 @@
       "title": "The humanoid_streamlined robot package: description, sim models, bringup",
       "analogy": "Named after Icarus, the son for whom Daedalus built wings. The repository holds the definition of the robot itself, and its checks exist to prevent a failure of that kind.",
       "state": "Delivered: the URDF and MJCF load and match the spec in CI; mock and real ros2_control operate in motor space (ankle_a/b, waist_a/b, crank joints with kokalos's angle limits in the URDF, icarus PR #2, merged 207d471), and real mode runs on kokalos's kokalos_hardware/KokalosSystem, tested on its simulated buses. Outstanding: mujoco mode is still in joint space; a model rebuild at 46.5 kg, finger motors, real gains.",
-      "today": ["rj2910/icarus: icarus_description/ (URDF + xacro, MJCF and scene, 1250 meshes, the spec, config/joints.yaml)", "icarus_description/ros2_control/humanoid_streamlined.ros2_control.xacro: 31 joints, hardware:=mock|mujoco|real", "icarus_bringup/: one bringup launch, controllers at 1 kHz, sim gains, the gantry scene", "tools/check_models.py, generate.py, sync_from_daedalus.py. Models from Daedalus 60ce1dc"],
+      "today": ["rj2910/icarus (v0.1.0): icarus_description/ (URDF + xacro, MJCF and scene, 1250 meshes, the spec, config/joints.yaml)", "icarus_description/ros2_control/humanoid_streamlined.ros2_control.xacro: 31 joints, hardware:=mock|mujoco|real", "icarus_bringup/: one bringup launch, controllers at 1 kHz, sim gains, the gantry scene", "tools/check_models.py, generate.py, sync_from_daedalus.py. Models from Daedalus 60ce1dc"],
       "learn_from": "talos (K1)",
       "thirty": ["URDF and MJCF are generated from the CAD in Daedalus, with masses and inertias taken from the parts. icarus re-imports them and never edits them.", "icarus_description and icarus_bringup: ros2_control for 31 joints in MIT mode, controllers at 1 kHz, a gantry scene and a mock-hardware launch.", "The same launch serves simulation, mock and real hardware: only the hardware plugin changes."],
       "inside": ["Spec", "URDF + MJCF", "checks.json", "Bringup: gantry, mock, real"],
       "terms": [{"t": "Gantry scene", "d": "The robot is suspended from a weld at about 0.9 m for first power-on, in simulation and on a real hoist."}, {"t": "Mock hardware", "d": "A ros2_control option that simulates the motors so that launch files can be tested without a robot."}],
       "open_first": ["icarus_description/ros2_control/humanoid_streamlined.ros2_control.xacro", "icarus_description/config/joints.yaml", "tools/check_models.py"],
       "cards": [
-        {"q": "What are the streamlined humanoid's height and mass?", "a": "1320 mm, 46.5 kg estimated (budget 38 kg)."},
+        {"q": "What are the streamlined humanoid's height and mass?", "a": "1320 mm, 45.3 kg estimated (budget 38 kg)."},
         {"q": "How many body joints and model joints are there?", "a": "31 motorised body joints; 61 revolute joints in the model."},
         {"q": "What type of ankle does it use?", "a": "A parallel RSU ankle: two X8-120 motors per shank drive the foot through rods."},
         {"q": "How long does a full model rebuild take?", "a": "About an hour, in Daedalus: uv run sim/build_fast.py humanoid_streamlined 8. icarus then re-imports it with tools/sync_from_daedalus.py."}
@@ -289,7 +289,7 @@
       "url": "https://github.com/rj2910/knossos",
       "title": "Simulation, walking controllers and RL training",
       "analogy": "Named after Knossos, the palace that contained the labyrinth. The repository is where the robot is trained in simulation, where a fall has no cost.",
-      "state": "Delivered: learned walking (S1, S2) and the planned-step walker; export_sim2real.py writes policy.onnx, policy_contract.json and sim2real.yaml, checked with minos (v0.1.0) in CI, which passes. Outstanding: a GPU run of knossos itself (run_on_pod.sh still clones Daedalus), retraining within the MIT gains (Daedalus PR #24), PR #18's crank cap.",
+      "state": "Delivered: learned walking (S1, S2) and the planned-step walker; export_sim2real.py writes policy.onnx, policy_contract.json and sim2real.yaml, checked with minos (v0.3.0, pinned in inputs.lock.json) in CI, which passes. Outstanding: a sync with Daedalus main to bring in the MIT-range gains (PR #24) and the crank cap (PR #18), both merged; until then its robot file fails the gains rule. Also a GPU run of knossos itself (run_on_pod.sh still clones Daedalus).",
       "today": ["rj2910/knossos: training/locomotion/ (train.py, env.py, robot.py, motors.py, skills.py, sim2sim.py, walk_checks.py, robots/*.toml, runpod/, results/)", "sim/walk_zmp.py + sim/walk_zmp_streamlined.json (planned-step walker)", "sim/fall_test.py, sim/capabilities.py, sim/streamlined_clips.py (falls and the 18 clips)", "tools/fetch_inputs.py pulls the robot model, spec and motor catalog (icarus, minos, iapyx) at a pinned commit"],
       "learn_from": "labyrinthos (Isaac Lab, K1 Velocity-Flat)",
       "thirty": ["Learned walking in MJX/Brax PPO: S1 walks at 1.0 m/s; S2 (K1 ranges, 5-frame history, real motor limits) keeps every joint under rated speed and remains upright in all 750 push runs.", "The planned-step (ZMP) walker is retained as the baseline: it remains upright at 0.5 m/s and falls at 0.8.", "A GPU run uses one RTX 4090 pod with a hard cap: S1 cost about $0.72 and S2 about $1.05 at $0.89/h. Weights are never committed to git."],
@@ -314,7 +314,7 @@
       "title": "Phone video to robot motion: tracking, retargeting, imitation, datasets",
       "analogy": "Named after Echo, the nymph who repeats what she hears. The robot observes a person and reproduces the motion.",
       "state": "Delivered: the motion clip format; a video pipeline from an mp4 to 33 MediaPipe landmarks (echo-landmarks), then to the 31 joints and through the full-model checker; a LeRobot v3.0 export stub. Outstanding: a real phone video (only renders of the robot have been tried so far, and MediaPipe misreads them), so accuracy has not yet been measured; collision-aware retargeting, travel and contacts, filtering, dynamics checks.",
-      "today": ["rj2910/echo: src/echo/clip.py (echo.motion_clip v1), retarget.py, check.py, lerobot.py", "docs/clip-format.md: joints in spec order, fps, pelvis root pose, spec limits", "src/echo/video.py (echo-landmarks) and tools/fetch_model.py: MediaPipe Pose Landmarker heavy (30.7 MB, Apache-2.0, SHA-256 checked); tools/render_clip.py"],
+      "today": ["rj2910/echo: src/echo/clip.py (echo.motion_clip v1), retarget.py, check.py, lerobot.py", "Robot model and joint table from icarus v0.1.0: icarus_description/mujoco/scene.xml is loaded at run time", "docs/clip-format.md: joints in spec order, fps, pelvis root pose, spec limits", "src/echo/video.py (echo-landmarks) and tools/fetch_model.py: MediaPipe Pose Landmarker heavy (30.7 MB, Apache-2.0, SHA-256 checked); tools/render_clip.py"],
       "learn_from": "metis and mnemosyne (LeRobot data and policy), ergane (VR teleop)",
       "thirty": ["Runs MediaPipe on a video to obtain 33 landmarks per frame, then converts them into the robot's 31 joint angles by matching segment directions, clamped to the spec's limits.", "Checks every clip on the full MuJoCo model for limit violations and self-collisions before it is played.", "Clips feed theseus (MIMIC) and knossos (imitation training), and export as LeRobot v3.0 datasets."],
       "inside": ["Phone video", "Keypoints", "Retarget to joints", "Check on the full model", "Clip / LeRobot dataset"],
@@ -393,7 +393,7 @@
      "steps": [
        {"repos": ["minos"], "text": "A typed robot spec: task, payload, height, mass budget, 1.5x torque target."},
        {"repos": ["perdix"], "text": "Parametric CAD of the frame, rings, brackets and covers."},
-       {"repos": ["iapyx"], "text": "Sizing over 40,002 poses picks motors with 1.5x margin."},
+       {"repos": ["iapyx"], "text": "Sizing over up to 100,000 poses picks motors with 1.5x margin."},
        {"repos": ["perdix"], "text": "Clash and stress checks, then STEP/STL, BOM, 43-step guide."},
        {"repos": ["icarus"], "text": "URDF and MJCF generated, checks.json passes."}
      ]}
