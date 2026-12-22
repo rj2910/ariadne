@@ -8,7 +8,7 @@
     "source_branch": "claude/streamlined-strength-pages-256158",
     "source_commit": "3b66c989",
     "as_of": "2026-12-21",
-    "iteration": 1,
+    "note": "This is an early, actively developed index of the Daedalus repository family. Figures come from simulation and datasheets and have not yet been validated on hardware.",
     "repos_as_of": "2026-12-22"
   },
   "robot": {
@@ -29,7 +29,7 @@
       {"k": "Electronics", "v": "Stand-in parts only: battery 1.4 kg, driver board, computer 0.35 kg, IMU. No models chosen. The Build page names examples (Jetson Orin Nano Super, Waveshare USB-CAN-B, BNO085), untested", "src": "spec parts; Build page, Not chosen yet"},
       {"k": "Known cost", "v": "$16,880.06 known prices (motors and servos $16,662). Not the full cost: machined, carbon and printed parts, battery, computer, boards, cables and covers are unpriced", "src": "Build page, Parts to buy, prices read 19 Dec 2026"},
       {"k": "Assembly guide", "v": "43 steps in 7 chapters, 637 class 12.9 screws, 6 min video. No robot built from it yet", "src": "Build page"},
-      {"k": "Walking", "v": "ZMP-planned steps with balance feedback, nothing learned: 6/6 runs stay up at 0.5 m/s, 4/6 at 0.67 m/s, falls at 0.8 m/s", "src": "sim/walk_zmp.py; HANDOFF.md"},
+      {"k": "Walking", "v": "Planned-step (ZMP) walker with balance feedback: 6/6 runs stay up at 0.5 m/s, 4/6 at 0.67 m/s, falls at 0.8 m/s. Learned walking (S1, S2) is in knossos, in simulation", "src": "sim/walk_zmp.py; HANDOFF.md; knossos"},
       {"k": "Simulation", "v": "MuJoCo 4.2.0, 18 checked clips (walking, pushes, balance, poses, gestures, tasks, falls)", "src": "sim/humanoid_streamlined/; sim/streamlined_clips.py"}
     ],
     "open": [
@@ -127,7 +127,7 @@
       "today": ["this repo"],
       "learn_from": "pantheon",
       "thirty": ["Holds no robot code: only the map, study notes, plans, comparisons and errata.", "One data file, docs/data/ariadne.json, builds the picture cards, README sections and the site.", "tools/build.py refuses to build if a layer points upward, a link names a missing repo, or a repo on GitHub has no url."],
-      "inside": ["Edit ariadne.json", "Run tools/build.py", "Cards, READMEs and site refresh", "CI checks repos against each other"],
+      "inside": ["Edit ariadne.json", "Run tools/build.py", "Cards, READMEs and site refresh", "CI validates the data"],
       "terms": [{"t": "Generated block", "d": "Text between ariadne:study:begin and end markers. build.py rewrites it; never edit by hand."}, {"t": "Errata", "d": "A dated list of facts other pages got wrong, with the source that settles each one."}],
       "open_first": ["docs/data/ariadne.json", "tools/build.py"],
       "cards": [
