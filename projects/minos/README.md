@@ -17,7 +17,7 @@
 
 **Repository:** [rj2910/minos](https://github.com/rj2910/minos)
 
-**Status as of 2026-12-22:** Delivered (v0.2.1): validation of Daedalus's specs, catalog and corrections; checks of a sim2real contract against the spec and its ONNX, and against MyActuator's MIT ranges (kp ≤ 500, kd ≤ 5, t_ff ±24 N·m, from spec/motor_limits.json, with V4.4 sources added); generation of the portal's types. Daedalus uses minos v0.1.0 through a pinned copy (PR #19). Outstanding: a bench test of the ranges; the current training gains fail the gains rule until Daedalus PR #24 is merged.
+**Status as of 2026-12-22:** Delivered (v0.4.0): validation of Daedalus's specs, catalog and corrections; the policy-contract loader (minos.contract), installable as a Python package; checks of a sim2real contract against the spec, its ONNX and MyActuator's MIT ranges (kp ≤ 500, kd ≤ 5, t_ff ±24 N·m, from spec/motor_limits.json), now including linkage motors such as the RSU cranks; the portal's types. Daedalus pins v0.4.0 and knossos v0.3.0. Outstanding: a bench test of the MIT ranges.
 
 ### Summary
 
@@ -47,9 +47,10 @@
 
 ### Contents
 
-- `rj2910/minos (v0.2.1): spec/robot-spec.schema.json, actuator.schema.json, corrections.schema.json, validate.py (from Daedalus, history kept)`
+- `rj2910/minos (v0.4.0): spec/robot-spec.schema.json, actuator.schema.json, corrections.schema.json, validate.py (from Daedalus, history kept)`
 - `spec/sim2real.schema.json + spec/sim2real.py: the daedalus.policy_contract v1 (sim2real.yaml), with the gains rule`
 - `spec/motor_limits.json: MyActuator MIT-mode ranges with their sources`
+- `minos/contract.py: the policy-contract loader (from Daedalus deploy/contract.py), pinned by theseus and knossos`
 - `types/*.d.ts: TypeScript types generated from the schemas`
 - `examples/sim2real/: two real exports as YAML. The robot specs and the catalog remain in Daedalus; minos CI validates them`
 

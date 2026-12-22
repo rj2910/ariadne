@@ -17,7 +17,7 @@
 
 **Repository:** [rj2910/knossos](https://github.com/rj2910/knossos)
 
-**Status as of 2026-12-22:** Delivered: learned walking (S1, S2) and the planned-step walker; export_sim2real.py writes policy.onnx, policy_contract.json and sim2real.yaml, checked with minos (v0.1.0) in CI, which passes. Outstanding: a GPU run of knossos itself (run_on_pod.sh still clones Daedalus), retraining within the MIT gains (Daedalus PR #24), PR #18's crank cap.
+**Status as of 2026-12-22:** Delivered: learned walking (S1, S2) and the planned-step walker; export_sim2real.py writes policy.onnx, policy_contract.json and sim2real.yaml, checked with minos (v0.3.0, pinned in inputs.lock.json) in CI, which passes. Outstanding: a sync with Daedalus main to bring in the MIT-range gains (PR #24) and the crank cap (PR #18), both merged; until then its robot file fails the gains rule. Also a GPU run of knossos itself (run_on_pod.sh still clones Daedalus).
 
 ### Summary
 

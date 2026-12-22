@@ -17,7 +17,7 @@
 
 **Repository:** [rj2910/icarus](https://github.com/rj2910/icarus)
 
-**Status as of 2026-12-22:** Delivered: the URDF and MJCF load and match the spec in CI; mock and real ros2_control operate in motor space (ankle_a/b, waist_a/b, crank joints with kokalos's angle limits in the URDF, icarus PR #2, merged 207d471), and real mode runs on kokalos's kokalos_hardware/KokalosSystem, tested on its simulated buses. Outstanding: mujoco mode is still in joint space; a model rebuild at 46.5 kg, finger motors, real gains.
+**Status as of 2026-12-22:** Delivered (v0.2.0): the URDF and MJCF load and match the spec in CI; mock and real ros2_control operate in motor space (ankle_a/b, waist_a/b, crank joints with kokalos's angle limits in the URDF, icarus PR #2, merged 207d471), and real mode runs on kokalos's kokalos_hardware/KokalosSystem, tested on its simulated buses. Outstanding: mujoco mode is still in joint space; finger motors in the MJCF; real gains (19 sim gains exceed the MIT range, for iapyx). echo and theseus currently pin icarus v0.1.0, which has the same model.
 
 ### Summary
 
@@ -48,7 +48,7 @@
 
 ### Contents
 
-- `rj2910/icarus: icarus_description/ (URDF + xacro, MJCF and scene, 1250 meshes, the spec, config/joints.yaml)`
+- `rj2910/icarus (v0.2.0, 22 Dec: v0.1.0's model, unchanged, plus kokalos's per-cycle kp/kd command interfaces): icarus_description/ (URDF + xacro, MJCF and scene, 1250 meshes, the spec, config/joints.yaml)`
 - `icarus_description/ros2_control/humanoid_streamlined.ros2_control.xacro: 31 joints, hardware:=mock|mujoco|real`
 - `icarus_bringup/: one bringup launch, controllers at 1 kHz, sim gains, the gantry scene`
 - `tools/check_models.py, generate.py, sync_from_daedalus.py. Models from Daedalus 60ce1dc`
@@ -67,7 +67,7 @@ Expand each question to reveal the answer.
 
 <details><summary>What are the streamlined humanoid's height and mass?</summary>
 
-1320 mm, 46.5 kg estimated (budget 38 kg).
+1320 mm, 45.3 kg estimated (budget 38 kg).
 
 </details>
 <details><summary>How many body joints and model joints are there?</summary>

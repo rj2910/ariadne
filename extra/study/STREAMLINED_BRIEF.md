@@ -14,7 +14,7 @@ revised on `wave6/assembly-guide`.
 **Overview:** a slim humanoid with the proportions of a Unitree G1, built on Daedalus's own CAD. The hip order is pitch,
 roll, yaw, which places the yaw motor in the thigh and keeps the pelvis narrow.
 
-**Body:** 1320 mm, 46.5 kg estimated (budget 38 kg; 48.4 kg including all allowances, the figure used by the motor
+**Body:** 1320 mm, 45.3 kg estimated (budget 38 kg; 47.3 kg as the sum of parts, the figure used by the motor
 check). 31 motorised body joints; 61 revolute joints in the model, with the fingers coupled.
 
 **Materials:** a CNC aluminium 7075-T6 frame (69 parts: pelvis, brackets, rings, cranks, feet, wrists, pulleys); carbon
@@ -34,8 +34,9 @@ not be powered on without it.
 | 8 | Feetech STS3250, 12 V | wrists, neck | | $97 |
 | 12 | Feetech STS3032, 6 V | fingers | | $40 |
 
-**Torque:** all 31 joints pass 1.5x across 40,002 realistic poses. The smallest margins are knee **1.503x**, wrist
-pitch 1.72x and hip roll 1.73x. Mass must be removed before any is added.
+**Torque:** all 31 joints pass 1.5x across up to 100,000 poses. The smallest margins are knee **1.562x**, wrist
+pitch 1.71x and hip roll 1.76x. Mass must be removed before any is added. (Mass and torque updated 22 Dec 2026 from
+iapyx's sizing record, synced to Daedalus main `6bc34b4`.)
 
 **Power and buses:** a battery of about 48 V, never above 55 V. CAN at 1 Mbit/s for 23 motors, with 120 ohm termination
 at both ends. The 12 V and 6 V servo buses are kept separate. The X4-36-L motors are rated for 24 V and require a
