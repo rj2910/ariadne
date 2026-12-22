@@ -21,11 +21,11 @@
 
 **Repo:** [rj2910/echo](https://github.com/rj2910/echo)
 
-**Where it stands (2026-12-22):** Does (v0.1.0): the motion clip format, a retargeting skeleton from 33 MediaPipe landmarks, a full-model checker and a LeRobot v3.0 export stub. Still to come: no video-to-landmarks yet (no pose model); travel and contacts, filtering, dynamics checks.
+**Where it stands (2026-12-22):** Does: the motion clip format; a video path from an mp4 to 33 MediaPipe landmarks (echo-landmarks), then to the 31 joints and through the full-model checker; a LeRobot v3.0 export stub. Still to come: a real phone video (only renders of the robot tried so far, and MediaPipe misreads them), so accuracy is not measured yet; collision-aware retargeting, travel and contacts, filtering, dynamics checks.
 
 ### In 30 seconds
 
-- Turns pose keypoints (33 MediaPipe landmarks) into the robot's 31 joint angles by matching segment directions, clamped to the spec's limits.
+- Runs MediaPipe on a video to get 33 landmarks per frame, then turns them into the robot's 31 joint angles by matching segment directions, clamped to the spec's limits.
 - Checks every clip on the full MuJoCo model for limit violations and self-collisions before anything plays it.
 - Clips go to theseus (MIMIC) and knossos (imitation training), and export as LeRobot v3.0 datasets.
 
@@ -52,7 +52,7 @@
 
 - `rj2910/echo: src/echo/clip.py (echo.motion_clip v1), retarget.py, check.py, lerobot.py`
 - `docs/clip-format.md: joints in spec order, fps, pelvis root pose, spec limits`
-- `No pose model yet: landmarks come in as arrays (33 MediaPipe landmarks)`
+- `src/echo/video.py (echo-landmarks) and tools/fetch_model.py: MediaPipe Pose Landmarker heavy (30.7 MB, Apache-2.0, SHA-256 checked); tools/render_clip.py`
 
 **Learn from:** metis and mnemosyne (LeRobot data and policy), ergane (VR teleop)
 
