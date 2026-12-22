@@ -4,7 +4,7 @@
 <text x="40" y="58" font-family="Georgia, 'Times New Roman', serif" font-size="40" font-weight="700" fill="#1E1B18">knossos</text>
 <text x="788" y="50" text-anchor="end" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#A8741A">LAYER 6 · SIMULATION AND RL</text>
 <text font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#3A342E"><tspan x="40" y="92">Simulation, walking controllers and RL training</tspan></text>
-<text font-family="Georgia, 'Times New Roman', serif" font-size="17" font-style="italic" fill="#2A2520"><tspan x="40" y="146">Think of it as Knossos, the palace that held the labyrinth. A place to practise a</tspan><tspan x="40" y="170">million falls where falling costs nothing.</tspan></text>
+<text font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#2A2520"><tspan x="40" y="146">Named after Knossos, the palace that contained the labyrinth. The repository is where the</tspan><tspan x="40" y="170">robot is trained in simulation, where a fall has no cost.</tspan></text>
 <rect x="40" y="238" width="157" height="34" rx="8" fill="#fff" stroke="#A8741A" stroke-opacity=".5"/>
 <text x="119" y="260" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#1E1B18">MJCF (from icarus)</text>
 <text x="206" y="261" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#A8741A">→</text>
@@ -14,5 +14,5 @@
 <rect x="397.8" y="238" width="224" height="34" rx="8" fill="#fff" stroke="#A8741A" stroke-opacity=".5"/>
 <text x="510" y="260" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#1E1B18">Evaluate + sim2sim + pushes</text>
 <text x="631" y="261" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#A8741A">→</text>
-<text x="40" y="286" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#7A7268">github.com/rj2910/knossos · learn it in 20 min</text>
+<text x="40" y="286" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#7A7268">github.com/rj2910/knossos · Reading time 20 min</text>
 </svg>

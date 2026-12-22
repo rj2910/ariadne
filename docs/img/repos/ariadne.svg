@@ -1,18 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="820" height="300" viewBox="0 0 820 300" role="img" aria-label="ariadne: The map and learning site for the Daedalus repos">
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="300" viewBox="0 0 820 300" role="img" aria-label="ariadne: Index and learning site for the Daedalus repositories">
 <rect width="820" height="300" rx="18" fill="#EFEBF7"/>
 <rect x="0" y="0" width="12" height="300" rx="6" fill="#5B4B8A"/>
 <text x="40" y="58" font-family="Georgia, 'Times New Roman', serif" font-size="40" font-weight="700" fill="#1E1B18">ariadne</text>
 <text x="788" y="50" text-anchor="end" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#5B4B8A">LAYER 9 · INDEX AND LEARNING</text>
-<text font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#3A342E"><tspan x="40" y="92">The map and learning site for the Daedalus repos</tspan></text>
-<text font-family="Georgia, 'Times New Roman', serif" font-size="17" font-style="italic" fill="#2A2520"><tspan x="40" y="146">Think of it as the thread Ariadne gave Theseus. Tie one end at the entrance and</tspan><tspan x="40" y="170">you can always find your way back out of the maze.</tspan></text>
+<text font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#3A342E"><tspan x="40" y="92">Index and learning site for the Daedalus repositories</tspan></text>
+<text font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#2A2520"><tspan x="40" y="146">Named after Ariadne, who gave Theseus a thread to find his way out of the labyrinth. The</tspan><tspan x="40" y="170">repository is the single reference point for the whole family.</tspan></text>
 <rect x="40" y="238" width="150" height="34" rx="8" fill="#fff" stroke="#5B4B8A" stroke-opacity=".5"/>
 <text x="115" y="260" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#1E1B18">Edit ariadne.json</text>
 <text x="199" y="261" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#5B4B8A">→</text>
 <rect x="207.8" y="238" width="157" height="34" rx="8" fill="#fff" stroke="#5B4B8A" stroke-opacity=".5"/>
 <text x="286" y="260" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#1E1B18">Run tools/build.py</text>
 <text x="374" y="261" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#5B4B8A">→</text>
-<rect x="383.0" y="238" width="253" height="34" rx="8" fill="#fff" stroke="#5B4B8A" stroke-opacity=".5"/>
-<text x="510" y="260" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#1E1B18">Cards, READMEs and site refresh</text>
-<text x="645" y="261" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#5B4B8A">→</text>
-<text x="40" y="286" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#7A7268">github.com/rj2910/ariadne · learn it in 10 min</text>
+<rect x="383.0" y="238" width="298" height="34" rx="8" fill="#fff" stroke="#5B4B8A" stroke-opacity=".5"/>
+<text x="532" y="260" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#1E1B18">Cards, READMEs and site are refreshed</text>
+<text x="690" y="261" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#5B4B8A">→</text>
+<text x="40" y="286" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#7A7268">github.com/rj2910/ariadne · Reading time 10 min</text>
 </svg>

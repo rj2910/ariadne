@@ -4,7 +4,7 @@
 <text x="40" y="58" font-family="Georgia, 'Times New Roman', serif" font-size="40" font-weight="700" fill="#1E1B18">minos</text>
 <text x="788" y="50" text-anchor="end" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#2F5F9E">LAYER 2 · CONTRACTS</text>
 <text font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#3A342E"><tspan x="40" y="92">Typed contracts: robot spec, actuator spec, sim-to-real policy contract</tspan></text>
-<text font-family="Georgia, 'Times New Roman', serif" font-size="17" font-style="italic" fill="#2A2520"><tspan x="40" y="146">Think of it as King Minos the lawgiver. Every repo obeys the same written law, so</tspan><tspan x="40" y="170">the CAD, the simulator and the robot never disagree about a joint.</tspan></text>
+<text font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#2A2520"><tspan x="40" y="146">Named after King Minos, the lawgiver of Crete. The repository holds the shared rules that</tspan><tspan x="40" y="170">every other repository follows, so that the CAD, the simulator and the robot agree on</tspan><tspan x="40" y="194">every joint.</tspan></text>
 <rect x="40" y="238" width="68" height="34" rx="8" fill="#fff" stroke="#2F5F9E" stroke-opacity=".5"/>
 <text x="74" y="260" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#1E1B18">Schema</text>
 <text x="117" y="261" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#2F5F9E">→</text>
@@ -14,7 +14,7 @@
 <rect x="249.8" y="238" width="135" height="34" rx="8" fill="#fff" stroke="#2F5F9E" stroke-opacity=".5"/>
 <text x="317" y="260" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#1E1B18">Generated types</text>
 <text x="394" y="261" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#2F5F9E">→</text>
-<rect x="402.8" y="238" width="327" height="34" rx="8" fill="#fff" stroke="#2F5F9E" stroke-opacity=".5"/>
-<text x="566" y="260" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#1E1B18">Contract checked against the ONNX at load</text>
-<text x="40" y="286" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#7A7268">github.com/rj2910/minos · learn it in 15 min</text>
+<rect x="402.8" y="238" width="364" height="34" rx="8" fill="#fff" stroke="#2F5F9E" stroke-opacity=".5"/>
+<text x="585" y="260" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#1E1B18">Contract checked against the ONNX at load time</text>
+<text x="40" y="286" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#7A7268">github.com/rj2910/minos · Reading time 15 min</text>
 </svg>

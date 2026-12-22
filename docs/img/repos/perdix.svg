@@ -4,7 +4,7 @@
 <text x="40" y="58" font-family="Georgia, 'Times New Roman', serif" font-size="40" font-weight="700" fill="#1E1B18">perdix</text>
 <text x="788" y="50" text-anchor="end" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#1F7A8C">LAYER 3 · DESIGN TOOLS</text>
 <text font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#3A342E"><tspan x="40" y="92">Parametric CAD, strength checks and the print and machining kit</tspan></text>
-<text font-family="Georgia, 'Times New Roman', serif" font-size="17" font-style="italic" fill="#2A2520"><tspan x="40" y="146">Think of it as Perdix, Daedalus's nephew, who invented the saw and the compass. He</tspan><tspan x="40" y="170">draws the bones and cuts them to size.</tspan></text>
+<text font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#2A2520"><tspan x="40" y="146">Named after Perdix, the nephew of Daedalus, who is credited with inventing the saw and the</tspan><tspan x="40" y="170">compass. The repository designs the structure and sizes every part.</tspan></text>
 <rect x="40" y="238" width="128" height="34" rx="8" fill="#fff" stroke="#1F7A8C" stroke-opacity=".5"/>
 <text x="104" y="260" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#1E1B18">Parametric CAD</text>
 <text x="177" y="261" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1F7A8C">→</text>
@@ -16,5 +16,5 @@
 <text x="542" y="261" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1F7A8C">→</text>
 <rect x="550.8000000000001" y="238" width="239" height="34" rx="8" fill="#fff" stroke="#1F7A8C" stroke-opacity=".5"/>
 <text x="670" y="260" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#1E1B18">STL/STEP, BOM, assembly guide</text>
-<text x="40" y="286" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#7A7268">github.com/rj2910/perdix · learn it in 20 min</text>
+<text x="40" y="286" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#7A7268">github.com/rj2910/perdix · Reading time 20 min</text>
 </svg>

@@ -61,7 +61,7 @@ code { font-size: .85em; background: color-mix(in srgb, var(--paper) 70%, var(--
 .tag.private { background: #FBF3E4; color: #7A5212; border: 1px solid #E5C88F; }
 .tag.nogh { background: var(--paper); color: var(--muted); border: 1px dashed var(--line); }
 .state { font-size: 1.05rem; max-width: 52rem; }
-.analogy { font: italic 1.2rem/1.5 var(--serif); margin: .6rem 0; }
+.analogy { font-size: 1.05rem; line-height: 1.5; color: var(--ink2); margin: .6rem 0; }
 .steps { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: .8rem 0; }
 .steps span { background: var(--paper); border: 1px solid var(--line); padding: .35rem .7rem; border-radius: 8px; }
 .steps i { color: var(--muted); font-style: normal; }
