@@ -8,13 +8,11 @@
 <rect x="40" y="238" width="165" height="34" rx="8" fill="#fff" stroke="#4A55A2" stroke-opacity=".5"/>
 <text x="122" y="260" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#1E1B18">CAN / servo packets</text>
 <text x="214" y="261" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#4A55A2">→</text>
-<rect x="222.6" y="238" width="165" height="34" rx="8" fill="#fff" stroke="#4A55A2" stroke-opacity=".5"/>
-<text x="305" y="260" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#1E1B18">Read state at 1 kHz</text>
-<text x="396" y="261" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#4A55A2">→</text>
-<rect x="405.2" y="238" width="194" height="34" rx="8" fill="#fff" stroke="#4A55A2" stroke-opacity=".5"/>
-<text x="502" y="260" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#1E1B18">ros2_control read/write</text>
-<text x="608" y="261" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#4A55A2">→</text>
-<rect x="617.4" y="238" width="172" height="34" rx="8" fill="#fff" stroke="#4A55A2" stroke-opacity=".5"/>
-<text x="703" y="260" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#1E1B18">Watchdog cuts torque</text>
-<text x="40" y="286" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#7A7268">not written yet · learn it in 20 min</text>
+<rect x="222.6" y="238" width="298" height="34" rx="8" fill="#fff" stroke="#4A55A2" stroke-opacity=".5"/>
+<text x="372" y="260" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#1E1B18">Read state (500 Hz on a 6-motor line)</text>
+<text x="529" y="261" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#4A55A2">→</text>
+<rect x="538.4" y="238" width="194" height="34" rx="8" fill="#fff" stroke="#4A55A2" stroke-opacity=".5"/>
+<text x="636" y="260" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#1E1B18">ros2_control read/write</text>
+<text x="742" y="261" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#4A55A2">→</text>
+<text x="40" y="286" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#7A7268">github.com/rj2910/kokalos · learn it in 20 min</text>
 </svg>

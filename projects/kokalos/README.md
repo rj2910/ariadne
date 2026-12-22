@@ -17,17 +17,21 @@
 
 > **Think of it as King Kokalos, who sheltered Daedalus and relayed every message from his palace. He carries signals to and from every muscle.**
 
-**Layer 1 · Motor bus** · not written yet · learn it in **20 min** · [interactive page](https://rj2910.github.io/ariadne/#/repo/kokalos) · [flash cards](https://rj2910.github.io/ariadne/#/cards/kokalos)
+**Layer 1 · Motor bus** · its own repo · learn it in **20 min** · [interactive page](https://rj2910.github.io/ariadne/#/repo/kokalos) · [flash cards](https://rj2910.github.io/ariadne/#/cards/kokalos)
+
+**Repo:** [rj2910/kokalos](https://github.com/rj2910/kokalos)
+
+**Where it stands (2026-12-22):** Does: drivers, watchdog and the ros2_control plugin build and pass their tests against a mock bus (use_mock=true). Still to come: not tested on hardware, not one real motor; the bench items (MIT ranges, start-up reads); agreeing joint space or motor space and the plugin name with icarus.
 
 ### In 30 seconds
 
-- C++ CAN driver for 23 MyActuator motors at 1 Mbit/s, in MIT mode so the PD loop runs inside the motor.
+- C++ CAN driver for 23 MyActuator motors at 1 Mbit/s in MIT mode, so the PD loop runs inside the motor. The encoder matches the maker's printed example byte for byte.
 - Feetech servo-bus driver for the 8 STS3250 (12 V) and 12 STS3032 (6 V), on separate lines.
-- ros2_control SystemInterface: torque off at start, sync to the current pose, then enable.
+- ros2_control plugin: torque off at start, sync to the measured pose, then enable with a gain ramp. A two-layer watchdog cuts torque.
 
 ### What happens inside
 
-**1.** CAN / servo packets → **2.** Read state at 1 kHz → **3.** ros2_control read/write → **4.** Watchdog cuts torque
+**1.** CAN / servo packets → **2.** Read state (500 Hz on a 6-motor line) → **3.** ros2_control read/write → **4.** Watchdog cuts torque
 
 ### Terms you need
 
@@ -35,6 +39,7 @@
 |---|---|
 | **MIT mode** | One command carries position, velocity, kp, kd and feedforward torque; the motor runs the PD itself at kHz rates. |
 | **120 ohm termination** | A resistor at the board and at the last motor of each CAN line. |
+| **Motor space** | Commands per motor: ankle_a and ankle_b for a parallel ankle, not its virtual pitch and roll joints. |
 
 ### Connects to
 
@@ -43,16 +48,20 @@
 
 ### Where it lives today
 
-- `not written yet`
+- `rj2910/kokalos: include/kokalos/ and src/ (MyActuator MIT CAN, Feetech STS, watchdog, bus load, mock buses)`
+- `ros2/kokalos_system.{hpp,cpp}: the kokalos/KokalosSystem ros2_control plugin`
+- `tools/gen_ros2_control.py writes urdf/humanoid_streamlined.ros2_control.xml and config/mock_controllers.yaml`
+- `test/ (GoogleTest) and launch/mock_bringup.launch.py`
 
 **Learn from:** hermes (DynamixelSDK) and iris (dynamixel_hardware_interface)
 
 ### Open these first
 
-- `Daedalus Build page, Connection plan`
-- `MyActuator X series manual`
+- `ros2/kokalos_system.cpp`
+- `include/kokalos/myactuator_mit.hpp`
+- `tools/gen_ros2_control.py`
 
-### Flash cards (4)
+### Flash cards (5)
 
 Read the question, answer in your head, then click to check.
 
@@ -74,6 +83,11 @@ It is rated at 24 V, so its speed must be limited in software (below 83 rpm).
 <details><summary>What order does safe start-up follow?</summary>
 
 Torque off, read and sync commands to the current pose, then enable torque.
+
+</details>
+<details><summary>Does 1 kHz fit on a six-motor CAN line?</summary>
+
+No. One MIT command and its reply take 222-270 µs at 1 Mbit/s, so six motors need 1.33-1.62 ms. The mock launch runs at 500 Hz.
 
 </details>
 <!-- ariadne:study:end -->

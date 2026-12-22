@@ -3,7 +3,8 @@
   'use strict';
   const app = document.getElementById('app');
   const STORE = 'ariadne.cards.v1';
-  const STATUS = { repo: 'its own repo', folder: 'a folder in Daedalus today', new: 'not written yet' };
+  const STATUS = { repo: 'its own repo', folder: 'a folder in Daedalus today', new: 'no GitHub repo yet' };
+  const PRIVATE_NOTE = 'Private: this link opens only for the owner.';
   let D, L, R;
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -11,6 +12,9 @@
   const setKnown = (k, v) => { const m = known(); m[k] = v; try { localStorage.setItem(STORE, JSON.stringify(m)); } catch {} };
   const layerOf = r => L[r.layer];
   const pill = r => { const l = layerOf(r); return `<a class="pill${r.status === 'new' ? ' new' : ''}" href="#/repo/${r.id}" style="border-color:${l.color};color:${l.color}" title="${esc(r.title)}">${r.id}</a>`; };
+  const ghLink = r => r.url
+    ? `<a class="btn gh" href="${esc(r.url)}" rel="noopener"${r.private ? ` title="${PRIVATE_NOTE}"` : ''}>${esc(r.url.replace('https://github.com/', ''))} on GitHub</a>${r.private ? `<span class="tag private" title="${PRIVATE_NOTE}">🔒 Private</span>` : ''}`
+    : '<span class="tag nogh">No GitHub repo yet</span>';
   const byLayer = () => [...D.layers].sort((a, b) => b.num - a.num);
 
   function home() {
@@ -26,7 +30,7 @@
     return `<h1>The thread through the Daedalus maze</h1>
       <p class="lede">A map of the repos behind the Daedalus <a href="#/robot">streamlined humanoid</a>, from the motors up. Click any repo. Each layer depends only on the layers below it.</p>
       <div class="stack" role="list">${stack}</div>
-      <p class="muted">Dashed outline: not written yet. Solid: exists today as its own repo or a folder in Daedalus.</p>
+      <p class="muted">Solid outline: its own GitHub repo. Dashed: no GitHub repo yet. Repo status as of ${esc(D.meta.repos_as_of)}.</p>
       <h2>The robot as a body</h2>
       <table><thead><tr><th>Body part</th><th>What it does</th><th>Repo</th></tr></thead><tbody>${body}</tbody></table>
       <h2>Learning paths</h2><div class="grid">${paths}</div>`;
@@ -53,8 +57,10 @@
         <h1>${esc(r.id)}</h1><p>${esc(r.title)}</p>
         <p class="analogy">Think of it as ${esc(r.analogy)}</p>
         <div class="steps">${r.inside.map(s => `<span>${esc(s)}</span>`).join('<i>→</i>')}</div>
-        <div class="row"><a class="btn primary" href="#/cards/${id}">Flash cards (${r.cards.length})</a><a class="btn" href="#/quiz/${id}">Quiz</a></div>
+        <div class="row"><a class="btn primary" href="#/cards/${id}">Flash cards (${r.cards.length})</a><a class="btn" href="#/quiz/${id}">Quiz</a>${ghLink(r)}</div>
+        ${r.private ? `<p class="muted">${PRIVATE_NOTE}</p>` : ''}
       </div>
+      <h2>Where it stands</h2><p class="state">${esc(r.state)} <small class="muted">(${esc(D.meta.repos_as_of)})</small></p>
       <h2>In 30 seconds</h2><ul>${r.thirty.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
       <h2>Terms you need</h2><table><tbody>${r.terms.map(t => `<tr><td><b>${esc(t.t)}</b></td><td>${esc(t.d)}</td></tr>`).join('')}</tbody></table>
       <h2>Connects to</h2><ul>${down.map(k => link(...k)).join('')}${up.map(k => link(...k)).join('') || ''}</ul>

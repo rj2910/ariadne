@@ -19,11 +19,15 @@
 
 **Layer 9 · Index and learning** · its own repo · learn it in **10 min** · [interactive page](https://rj2910.github.io/ariadne/#/repo/ariadne) · [flash cards](https://rj2910.github.io/ariadne/#/cards/ariadne)
 
+**Repo:** [rj2910/ariadne](https://github.com/rj2910/ariadne)
+
+**Where it stands (2026-12-22):** Does: maps the ten repos of the family, with a card, README, flash cards and quiz for each, and keeps the errata. Still to come: CI that checks the repos against each other (today it checks only its own data).
+
 ### In 30 seconds
 
 - Holds no robot code: only the map, study notes, plans, comparisons and errata.
 - One data file, docs/data/ariadne.json, builds the picture cards, README sections and the site.
-- tools/build.py refuses to build if a layer points upward or a link names a missing repo.
+- tools/build.py refuses to build if a layer points upward, a link names a missing repo, or a repo on GitHub has no url.
 
 ### What happens inside
 
@@ -67,7 +71,7 @@ docs/data/ariadne.json. Then run python3 tools/build.py.
 </details>
 <details><summary>What does build.py refuse?</summary>
 
-A dependency that points to a higher layer, a link to a repo that does not exist, or a repo with too few cards.
+A dependency that points to a higher layer, a link to a repo that does not exist, a repo with too few cards, or a repo on GitHub without its url.
 
 </details>
 <details><summary>Which Daedalus branch are the facts from?</summary>

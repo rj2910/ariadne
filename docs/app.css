@@ -57,6 +57,10 @@ code { font-size: .85em; background: color-mix(in srgb, var(--paper) 70%, var(--
 .err .fixnote { color: #2E7D5B; }
 .hero-repo { border-radius: 18px; padding: 1.4rem 1.6rem; border: 1px solid; }
 .hero-repo .tag { font-size: .8rem; font-weight: 700; letter-spacing: .05em; }
+.hero-repo .row .tag { display: inline-block; padding: .3rem .7rem; border-radius: 99px; letter-spacing: .03em; }
+.tag.private { background: #FBF3E4; color: #7A5212; border: 1px solid #E5C88F; }
+.tag.nogh { background: var(--paper); color: var(--muted); border: 1px dashed var(--line); }
+.state { font-size: 1.05rem; max-width: 52rem; }
 .analogy { font: italic 1.2rem/1.5 var(--serif); margin: .6rem 0; }
 .steps { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: .8rem 0; }
 .steps span { background: var(--paper); border: 1px solid var(--line); padding: .35rem .7rem; border-radius: 8px; }

@@ -17,48 +17,68 @@
 
 > **Think of it as Echo, the nymph who repeats what she hears. The robot watches a person and does it back.**
 
-**Layer 7 · Data and imitation** · not written yet · learn it in **15 min** · [interactive page](https://rj2910.github.io/ariadne/#/repo/echo) · [flash cards](https://rj2910.github.io/ariadne/#/cards/echo)
+**Layer 7 · Data and imitation** · its own repo · learn it in **15 min** · [interactive page](https://rj2910.github.io/ariadne/#/repo/echo) · [flash cards](https://rj2910.github.io/ariadne/#/cards/echo)
+
+**Repo:** [rj2910/echo](https://github.com/rj2910/echo)
+
+**Where it stands (2026-12-22):** Does (v0.1.0): the motion clip format, a retargeting skeleton from 33 MediaPipe landmarks, a full-model checker and a LeRobot v3.0 export stub. Still to come: no video-to-landmarks yet (no pose model); travel and contacts, filtering, dynamics checks.
 
 ### In 30 seconds
 
-- Turns a phone video into keypoints, then retargets them onto the robot's 31 joints.
-- Trains motion-imitation skills (BeyondMimic recipe) in knossos.
-- Stores demonstrations in the LeRobot dataset format with timestamps.
+- Turns pose keypoints (33 MediaPipe landmarks) into the robot's 31 joint angles by matching segment directions, clamped to the spec's limits.
+- Checks every clip on the full MuJoCo model for limit violations and self-collisions before anything plays it.
+- Clips go to theseus (MIMIC) and knossos (imitation training), and export as LeRobot v3.0 datasets.
 
 ### What happens inside
 
-**1.** Phone video → **2.** Keypoints → **3.** Retarget to joints → **4.** Imitation policy
+**1.** Phone video → **2.** Keypoints → **3.** Retarget to joints → **4.** Check on the full model → **5.** Clip / LeRobot dataset
 
 ### Terms you need
 
 | Term | Meaning |
 |---|---|
 | **Retargeting** | Mapping a human's joint motion onto a robot with different proportions and joints. |
-| **LeRobot dataset** | A standard format for robot demonstrations used by many open policies. |
+| **Direction matching** | Matching the direction of each limb segment, not its length, so the robot's proportions don't matter. |
+| **LeRobot dataset** | A standard format for robot demonstrations used by many open policies (v3.0: parquet data plus meta/info.json). |
 
 ### Connects to
 
 - **echo** → [knossos](../knossos/README.md): imitation training
 - **echo** → [icarus](../icarus/README.md): retargets onto its joints
+- **echo** → [theseus](../theseus/README.md): clips for Mimic mode
 - [daedalus](../daedalus/README.md) → **echo**: Understand stage
 
 ### Where it lives today
 
-- `not written yet (the Understand stage is planned)`
+- `rj2910/echo: src/echo/clip.py (echo.motion_clip v1), retarget.py, check.py, lerobot.py`
+- `docs/clip-format.md: joints in spec order, fps, pelvis root pose, spec limits`
+- `No pose model yet: landmarks come in as arrays (33 MediaPipe landmarks)`
 
 **Learn from:** metis and mnemosyne (LeRobot data and policy), ergane (VR teleop)
 
 ### Open these first
 
-- `Daedalus README, Video to task stage`
+- `docs/clip-format.md`
+- `src/echo/retarget.py`
+- `src/echo/check.py`
 
-### Flash cards (3)
+### Flash cards (5)
 
 Read the question, answer in your head, then click to check.
 
 <details><summary>Why is one phone video hard?</summary>
 
 One camera cannot measure scale reliably, and video shows no forces.
+
+</details>
+<details><summary>Why match segment directions instead of positions?</summary>
+
+A person and the robot have different limb lengths; directions are scale-free.
+
+</details>
+<details><summary>What does the checker look for?</summary>
+
+Joints past the spec's limits and robot bodies that penetrate each other, on the full scene.xml.
 
 </details>
 <details><summary>What skill recipe fits 'show it a video'?</summary>

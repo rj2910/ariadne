@@ -17,13 +17,17 @@
 
 > **Think of it as Theseus, who walked into the maze and came back out. He runs the robot through the real world and always has a way back to safety.**
 
-**Layer 5 · Runtime and safety** · not written yet · learn it in **20 min** · [interactive page](https://rj2910.github.io/ariadne/#/repo/theseus) · [flash cards](https://rj2910.github.io/ariadne/#/cards/theseus)
+**Layer 5 · Runtime and safety** · its own repo · learn it in **20 min** · [interactive page](https://rj2910.github.io/ariadne/#/repo/theseus) · [flash cards](https://rj2910.github.io/ariadne/#/cards/theseus)
+
+**Repo:** [rj2910/theseus](https://github.com/rj2910/theseus) 🔒 (private: the link opens only for the owner)
+
+**Where it stands (2026-12-22):** Does: runs the full MuJoCo model at 1 kHz in motor space; S1 walks the 21 s course with every ankle crank capped at 52.5 N m, no faults. Still to come: simulation only, no hardware backend (kokalos), no real-time runtime, no separate stop process, no tracking policy for MIMIC.
 
 ### In 30 seconds
 
 - One loop with a fixed order: sense, decide, act, command. Policy at 50 Hz, motor commands at 1 kHz.
 - Mode machine: Damping, ReadyPose, Walk or Mimic. Any fault latches into damping.
-- Parallel ankle: plan in joint space, enforce limits in motor space, cap push-off at about half of peak torque.
+- Parallel ankle: plan in joint space, enforce limits in motor space, cap push-off at half of peak torque (52.5 N m per crank). S1 still walks with it.
 
 ### What happens inside
 
@@ -35,26 +39,30 @@
 |---|---|
 | **Damping mode** | kp 0 and a little kd: the robot goes limp but slowly. It must hang from a hoist. |
 | **Latching failsafe** | Once a fault trips, the robot stays in damping until a person clears it. |
+| **Motor space** | Readings and commands per motor: two crank motors per ankle, not the ankle's virtual pitch and roll joints. |
 
 ### Connects to
 
 - **theseus** → [icarus](../icarus/README.md): runs this robot
 - **theseus** → [kokalos](../kokalos/README.md): sends motor commands
 - **theseus** → [minos](../minos/README.md): loads the sim2real contract
+- [echo](../echo/README.md) → **theseus**: clips for Mimic mode
 
 ### Where it lives today
 
-- `engine/ankle/rsu.py (joint to motor mapping)`
-- `not written yet otherwise`
+- `rj2910/theseus: src/theseus/runtime.py, modes.py, guard.py, safety.py, robot.py, policy.py`
+- `src/theseus/backends/mujoco.py (the full scene.xml model, no hardware)`
+- `src/theseus/rsu.py (Daedalus engine/ankle/rsu.py, unchanged); contract.py from Daedalus PR #11's deploy/`
 
 **Learn from:** talos runtime and kybernetes
 
 ### Open these first
 
-- `engine/ankle/rsu.py`
-- `pantheon plans/k1-lessons-for-daedalus.md, sections 4 and 5`
+- `src/theseus/runtime.py`
+- `src/theseus/guard.py`
+- `docs/from-pr11.md`
 
-### Flash cards (4)
+### Flash cards (5)
 
 Read the question, answer in your head, then click to check.
 
@@ -65,12 +73,17 @@ Policy 50 Hz, commands 1 kHz, holding the last target between inferences.
 </details>
 <details><summary>What trips the failsafe?</summary>
 
-Stale IMU or joint states, lost heartbeat, command failures, limits exceeded, tilt too far.
+Stale, missing or non-finite IMU or motor readings, a bad quaternion norm, crank angles with no ankle pose, a joint past its limit, tilt past 45 deg, a lost heartbeat, a failed send, a bad policy action.
 
 </details>
 <details><summary>Why does the ankle need a torque cap?</summary>
 
-Both ankle motors stalled together overload the shin (0.9x), so push-off is capped at about half of peak.
+Both ankle motors stalled together overload the shin (0.9x), so push-off is capped at half of peak, at the crank motors.
+
+</details>
+<details><summary>Why does the ankle guard live in the runtime, not the motor?</summary>
+
+A crank motor knows nothing about the linkage. Only the runtime can turn joint torques into motor torques and limit them there.
 
 </details>
 <details><summary>Where should the stop path live?</summary>

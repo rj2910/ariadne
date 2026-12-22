@@ -17,17 +17,21 @@
 
 > **Think of it as Perdix, Daedalus's nephew, who invented the saw and the compass. He draws the bones and cuts them to size.**
 
-**Layer 3 · Design tools** · a folder in Daedalus today · learn it in **20 min** · [interactive page](https://rj2910.github.io/ariadne/#/repo/perdix) · [flash cards](https://rj2910.github.io/ariadne/#/cards/perdix)
+**Layer 3 · Design tools** · its own repo · learn it in **20 min** · [interactive page](https://rj2910.github.io/ariadne/#/repo/perdix) · [flash cards](https://rj2910.github.io/ariadne/#/cards/perdix)
+
+**Repo:** [rj2910/perdix](https://github.com/rj2910/perdix)
+
+**Where it stands (2026-12-22):** Does: builds the whole robot in about 30 s, and CI checks clashes in 24 poses, the bolt sums and 8 stress cases. Still to come: the CAD is still edited in Daedalus and synced here; PR #18's CAD changes; the hip pitch and elbow bracket stress cases are left out of CI.
 
 ### In 30 seconds
 
-- build123d code draws 163 parts: an aluminium 7075-T6 frame, carbon tubes and plates, and a printed PA12-CF torso, back, head and palms.
+- build123d code draws the robot: 211 parts in the build (motors included) and 73 joints. A 7075-T6 frame, carbon tubes and plates, and a printed PA12-CF torso, back, head and palms.
 - Every motor body is screwed to a ring; the build stops if a screw misses metal.
 - Stress checks target 2x at twice body weight or full motor stall. The assembly guide has 43 steps and 637 screws.
 
 ### What happens inside
 
-**1.** Parametric CAD → **2.** Clash check in 25+ poses → **3.** FE stress check → **4.** STL/STEP, BOM, assembly guide
+**1.** Parametric CAD → **2.** Clash check in 24 poses → **3.** FE stress check → **4.** STL/STEP, BOM, assembly guide
 
 ### Terms you need
 
@@ -45,13 +49,10 @@
 
 ### Where it lives today
 
-- `cad/templates/streamlined.py`
-- `cad/templates/streamlined_bolts.py`
-- `cad/templates/streamlined_concept.py`
-- `tools/streamlined_checks/`
-- `handoff/streamlined/checks/`
-- `handoff/streamlined/maker_holes/`
-- `tools/assembly/`
+- `rj2910/perdix: cad/templates/streamlined.py, streamlined_bolts.py/.json, streamlined_concept.py, cad/modules/converter_bracket.py`
+- `tools/streamlined_checks/ (test pieces, fe.py, bolts.py, clash poses) and tools/assembly/ (the assembly guide)`
+- `handoff/streamlined/ (HANDOFF.md, ASSEMBLY.md, checks/, maker_holes/)`
+- `tools/ci_check.py (build, clash, bolts, fe) and tools/sync_from_daedalus.py: a copy of Daedalus d4f0a6b`
 
 **Learn from:** none: this is Daedalus's own idea
 
@@ -59,6 +60,7 @@
 
 - `cad/templates/streamlined.py`
 - `handoff/streamlined/HANDOFF.md`
+- `tools/ci_check.py`
 
 ### Flash cards (5)
 
