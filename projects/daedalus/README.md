@@ -19,6 +19,10 @@
 
 **Layer 8 · Product and pipeline** · its own repo · learn it in **15 min** · [interactive page](https://rj2910.github.io/ariadne/#/repo/daedalus) · [flash cards](https://rj2910.github.io/ariadne/#/cards/daedalus)
 
+**Repo:** [rj2910/Daedalus](https://github.com/rj2910/Daedalus)
+
+**Where it stands (2026-12-22):** Does: the live portal (Understand, Design, Build, Train and deploy), and for now the source of the CAD, sizing, models and training that the split repos sync from. Still to come: use the split repos instead of its own copies.
+
 ### In 30 seconds
 
 - React and Three.js portal: Understand, Design, Build, Train and deploy.

@@ -17,17 +17,21 @@
 
 > **Think of it as Knossos, the palace that held the labyrinth. A place to practise a million falls where falling costs nothing.**
 
-**Layer 6 · Simulation and RL** · a folder in Daedalus today · learn it in **20 min** · [interactive page](https://rj2910.github.io/ariadne/#/repo/knossos) · [flash cards](https://rj2910.github.io/ariadne/#/cards/knossos)
+**Layer 6 · Simulation and RL** · its own repo · learn it in **20 min** · [interactive page](https://rj2910.github.io/ariadne/#/repo/knossos) · [flash cards](https://rj2910.github.io/ariadne/#/cards/knossos)
+
+**Repo:** [rj2910/knossos](https://github.com/rj2910/knossos)
+
+**Where it stands (2026-12-22):** Does: learned walking (S1, S2) and the planned-step walker; CI runs smoke training, sim2sim and the walker on a CPU, with the model fetched at a pinned commit. Still to come: a GPU run of knossos itself (run_on_pod.sh still clones Daedalus), the ONNX + sim2real.yaml export, PR #18's crank cap.
 
 ### In 30 seconds
 
-- Today: ZMP-planned steps with balance feedback, nothing learned. Stays up at 0.5 m/s, falls at 0.8.
-- Next: an RL velocity policy in MJX/Brax with an asymmetric critic, a 5-step history and IMU-only inputs.
-- Randomise mass, friction, motor strength and latency; add pushes and rough ground. Export ONNX plus sim2real.yaml.
+- Learned walking in MJX/Brax PPO: S1 walks 1.0 m/s; S2 (K1 ranges, 5-frame history, real motor limits) keeps every joint under rated speed and stays up in all 750 push runs.
+- The planned-step (ZMP) walker is still here as the baseline: stays up at 0.5 m/s, falls at 0.8.
+- A GPU run is one RTX 4090 pod with a hard cap: S1 cost about $0.72, S2 about $1.05 at $0.89/h. Weights never go into git.
 
 ### What happens inside
 
-**1.** MJCF → **2.** Randomised training → **3.** Evaluate (18 clips) → **4.** Export ONNX + contract
+**1.** MJCF (from icarus) → **2.** Randomised training → **3.** Evaluate + sim2sim + pushes → **4.** Export ONNX + contract
 
 ### Terms you need
 
@@ -35,6 +39,7 @@
 |---|---|
 | **ZMP walker** | Plans footsteps so the zero-moment point stays inside the foot; no learning. |
 | **Asymmetric critic** | The critic sees privileged sim state; the actor sees only what real sensors give. |
+| **Sim-to-sim** | Run the MJX-trained policy in plain MuJoCo on the full model, with variants (soft contacts, weak motors, low friction, shove, delay). |
 
 ### Connects to
 
@@ -46,19 +51,18 @@
 
 ### Where it lives today
 
-- `training/locomotion/`
-- `sim/walk_zmp.py`
-- `sim/walk_zmp_streamlined.json`
-- `sim/fall_test.py`
-- `sim/streamlined_clips.py`
-- `sim/capabilities.py`
+- `rj2910/knossos: training/locomotion/ (train.py, env.py, robot.py, motors.py, skills.py, sim2sim.py, walk_checks.py, robots/*.toml, runpod/, results/)`
+- `sim/walk_zmp.py + sim/walk_zmp_streamlined.json (planned-step walker)`
+- `sim/fall_test.py, sim/capabilities.py, sim/streamlined_clips.py (falls and the 18 clips)`
+- `tools/fetch_inputs.py pulls the robot model, spec and motor catalog (icarus, minos, iapyx) at a pinned commit`
 
 **Learn from:** labyrinthos (Isaac Lab, K1 Velocity-Flat)
 
 ### Open these first
 
-- `sim/walk_zmp.py`
 - `training/locomotion/env.py`
+- `training/locomotion/results/2026-12-22-humanoid-streamlined-rtx4090-s2/README.md`
+- `sim/walk_zmp.py`
 
 ### Flash cards (4)
 
@@ -66,17 +70,17 @@ Read the question, answer in your head, then click to check.
 
 <details><summary>How fast does the streamlined humanoid walk today?</summary>
 
-0.5 m/s reliably (6/6), 0.67 m/s borderline (4/6), falls at 0.8 m/s.
+Learned (S1/S2): 1.0 m/s on the scripted course. Planned-step walker: 0.5 m/s reliably, falls at 0.8.
 
 </details>
-<details><summary>Is its walking learned?</summary>
+<details><summary>What did S2 fix over S1?</summary>
 
-No. Steps are planned ahead and corrected by balance feedback.
+Motor speed limits in training: no joint over rated speed (S1's knee reached 10.0 rad/s), and no falls at 300 N pushes.
 
 </details>
-<details><summary>What command ranges should the RL policy target?</summary>
+<details><summary>What does a GPU run cost?</summary>
 
-About -0.8 to 1.5 m/s forward, +/-0.5 m/s sideways, +/-1.8 rad/s turning (K1's ranges).
+About $0.25 per 100M steps on an RTX 4090 at $0.89/h, plus ~$0.20 of setup per pod: S1 $0.72, S2 $1.05.
 
 </details>
 <details><summary>What must happen before paid GPU training?</summary>

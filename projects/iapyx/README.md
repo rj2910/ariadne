@@ -17,13 +17,17 @@
 
 > **Think of it as Iapyx the healer, who knew exactly how strong each patient was. He measures every muscle before it is asked to lift.**
 
-**Layer 3 · Design tools** · a folder in Daedalus today · learn it in **15 min** · [interactive page](https://rj2910.github.io/ariadne/#/repo/iapyx) · [flash cards](https://rj2910.github.io/ariadne/#/cards/iapyx)
+**Layer 3 · Design tools** · its own repo · learn it in **15 min** · [interactive page](https://rj2910.github.io/ariadne/#/repo/iapyx) · [flash cards](https://rj2910.github.io/ariadne/#/cards/iapyx)
+
+**Repo:** [rj2910/iapyx](https://github.com/rj2910/iapyx)
+
+**Where it stands (2026-12-22):** Does: sizes all 31 joints (all pass 1.5x; knee 1.503x), and CI fails if a margin moves. Still to come: gains from reflected inertia (no gains module yet); sizing changes still land in Daedalus first, and PR #18's pose changes arrive at the next sync.
 
 ### In 30 seconds
 
 - Simulates 40,002 realistic poses and checks every joint has 1.5x the rated torque it needs.
 - The catalog should be the one source of truth: rotor inertia, torque constant, peak and rated torque, limits.
-- PD gains come from reflected inertia: kp = J times omega squared, kd = 2 zeta J omega.
+- Still a plan, not code: PD gains from reflected inertia, kp = J times omega squared, kd = 2 zeta J omega.
 
 ### What happens inside
 
@@ -45,9 +49,9 @@
 
 ### Where it lives today
 
-- `engine/sizing/`
-- `actuators/catalog.json`
-- `engine/sizing/poses/humanoid_streamlined.realistic.json`
+- `rj2910/iapyx (v0.1.0): engine/sizing/ (sizing.py, size.py, poses, overrides, out/)`
+- `actuators/catalog.json with sources and actuators/README.md`
+- `tools/check_margins.py (CI: every joint >= 1.5x, knee 1.503x) and tools/sync_from_daedalus.py`
 
 **Learn from:** K1's k1.xml gain recipe
 
@@ -55,6 +59,7 @@
 
 - `engine/sizing/out/humanoid_streamlined.sizing.json`
 - `actuators/catalog.json`
+- `tools/check_margins.py`
 
 ### Flash cards (4)
 

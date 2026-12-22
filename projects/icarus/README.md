@@ -17,13 +17,17 @@
 
 > **Think of it as Icarus, the son Daedalus built wings for. This is the body itself, and the crash tests exist so it does not fall like him.**
 
-**Layer 4 · Robot package** · a folder in Daedalus today · learn it in **15 min** · [interactive page](https://rj2910.github.io/ariadne/#/repo/icarus) · [flash cards](https://rj2910.github.io/ariadne/#/cards/icarus)
+**Layer 4 · Robot package** · its own repo · learn it in **15 min** · [interactive page](https://rj2910.github.io/ariadne/#/repo/icarus) · [flash cards](https://rj2910.github.io/ariadne/#/cards/icarus)
+
+**Repo:** [rj2910/icarus](https://github.com/rj2910/icarus)
+
+**Where it stands (2026-12-22):** Does: the URDF and MJCF load and match the spec in CI, and the mock-hardware launch runs on ROS 2 Jazzy. Still to come: the real plugin from kokalos (joint names and plugin name don't match yet), a model rebuild at 46.5 kg, finger motors, real gains.
 
 ### In 30 seconds
 
-- URDF and MJCF generated from the CAD, with masses and inertias from the parts.
-- To add: icarus_description, icarus_bringup, ros2_control YAML, a gantry scene and a mock-hardware launch.
-- Same code should run in sim, mock and real.
+- URDF and MJCF generated from the CAD in Daedalus, with masses and inertias from the parts. icarus re-imports them and never edits them.
+- icarus_description and icarus_bringup: ros2_control for 31 joints in MIT mode, controllers at 1 kHz, a gantry scene and a mock-hardware launch.
+- Same launch in sim, mock and real: only the hardware plugin changes.
 
 ### What happens inside
 
@@ -48,18 +52,18 @@
 
 ### Where it lives today
 
-- `sim/humanoid_streamlined/humanoid_streamlined.urdf`
-- `sim/humanoid_streamlined/humanoid_streamlined.xml`
-- `sim/humanoid_streamlined/scene.xml`
-- `sim/humanoid_streamlined/checks.json`
-- `spec/examples/humanoid_streamlined.robot.json`
+- `rj2910/icarus: icarus_description/ (URDF + xacro, MJCF and scene, 1250 meshes, the spec, config/joints.yaml)`
+- `icarus_description/ros2_control/humanoid_streamlined.ros2_control.xacro: 31 joints, hardware:=mock|mujoco|real`
+- `icarus_bringup/: one bringup launch, controllers at 1 kHz, sim gains, the gantry scene`
+- `tools/check_models.py, generate.py, sync_from_daedalus.py. Models from Daedalus 60ce1dc`
 
 **Learn from:** talos (K1)
 
 ### Open these first
 
-- `sim/humanoid_streamlined/checks.json`
-- `sim/build_fast.py`
+- `icarus_description/ros2_control/humanoid_streamlined.ros2_control.xacro`
+- `icarus_description/config/joints.yaml`
+- `tools/check_models.py`
 
 ### Flash cards (4)
 
@@ -82,7 +86,7 @@ A parallel RSU ankle: two X8-120 motors per shank drive the foot through rods.
 </details>
 <details><summary>How long does a full model rebuild take?</summary>
 
-About an hour: uv run sim/build_fast.py humanoid_streamlined 8.
+About an hour, in Daedalus: uv run sim/build_fast.py humanoid_streamlined 8. icarus then re-imports it with tools/sync_from_daedalus.py.
 
 </details>
 <!-- ariadne:study:end -->

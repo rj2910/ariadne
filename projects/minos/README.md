@@ -17,13 +17,17 @@
 
 > **Think of it as King Minos the lawgiver. Every repo obeys the same written law, so the CAD, the simulator and the robot never disagree about a joint.**
 
-**Layer 2 · Contracts** · a folder in Daedalus today · learn it in **15 min** · [interactive page](https://rj2910.github.io/ariadne/#/repo/minos) · [flash cards](https://rj2910.github.io/ariadne/#/cards/minos)
+**Layer 2 · Contracts** · its own repo · learn it in **15 min** · [interactive page](https://rj2910.github.io/ariadne/#/repo/minos) · [flash cards](https://rj2910.github.io/ariadne/#/cards/minos)
+
+**Repo:** [rj2910/minos](https://github.com/rj2910/minos)
+
+**Where it stands (2026-12-22):** Does: validates Daedalus's specs, catalog and corrections; checks a sim2real contract against the spec and its ONNX; generates the portal's types. Still to come: Daedalus and the portal use a pinned copy, not minos itself; knossos does not write sim2real.yaml yet.
 
 ### In 30 seconds
 
-- One versioned schema package that every stage reads and writes.
-- Adds sim2real.yaml: joint names in policy order, step time, default pose, kp and kd, action scale, observation layout.
-- Generates the portal's TypeScript types so the portal and pipeline cannot drift.
+- One versioned schema package that every stage reads and writes; its CI validates Daedalus's specs, catalog and corrections.
+- sim2real.yaml is the policy contract export_policy.py already writes: joints by name in policy order, timing, default pose, kp and kd, action scale, observation layout, ONNX hash.
+- Generates TypeScript types for the portal. The portal's hand-written types have already drifted (no biped_arms).
 
 ### What happens inside
 
@@ -47,17 +51,18 @@
 
 ### Where it lives today
 
-- `spec/robot-spec.schema.json`
-- `spec/actuator.schema.json`
-- `spec/corrections.schema.json`
-- `spec/validate.py`
+- `rj2910/minos (v0.1.0): spec/robot-spec.schema.json, actuator.schema.json, corrections.schema.json, validate.py (from Daedalus, history kept)`
+- `spec/sim2real.schema.json + spec/sim2real.py: the daedalus.policy_contract v1 (sim2real.yaml)`
+- `types/*.d.ts: TypeScript types generated from the schemas`
+- `examples/sim2real/: two real exports as YAML. The robot specs and the catalog stay in Daedalus; minos CI validates them`
 
 **Learn from:** harmonia, plus the K1's sim2real.yaml
 
 ### Open these first
 
+- `spec/sim2real.schema.json`
 - `spec/robot-spec.schema.json`
-- `spec/examples/humanoid_streamlined.robot.json`
+- `docs/daedalus-consumption.md`
 
 ### Flash cards (4)
 

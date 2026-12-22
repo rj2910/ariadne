@@ -18,7 +18,7 @@
 <text x="44" y="228" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="700" fill="#B4532A">7</text>
 <text x="74" y="219" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1E1B18">Data and imitation</text>
 <text x="74" y="237" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#4A443D">Phone video to motions, teleop, datasets</text>
-<rect x="896" y="207" width="54" height="28" rx="14" fill="#fff" stroke="#B4532A" stroke-dasharray="4 3"/>
+<rect x="896" y="207" width="54" height="28" rx="14" fill="#fff" stroke="#B4532A"/>
 <text x="923.0" y="226" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#B4532A">echo</text>
 <rect x="20" y="256" width="960" height="54" rx="10" fill="#FBF3E4" stroke="#A8741A" stroke-opacity=".3"/>
 <text x="44" y="290" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="700" fill="#A8741A">6</text>
@@ -30,7 +30,7 @@
 <text x="44" y="352" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="700" fill="#6B7F1E">5</text>
 <text x="74" y="343" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1E1B18">Runtime and safety</text>
 <text x="74" y="361" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#4A443D">On-robot loop: sense, decide, act, command</text>
-<rect x="869" y="331" width="81" height="28" rx="14" fill="#fff" stroke="#6B7F1E" stroke-dasharray="4 3"/>
+<rect x="869" y="331" width="81" height="28" rx="14" fill="#fff" stroke="#6B7F1E"/>
 <text x="909.5" y="350" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#6B7F1E">theseus</text>
 <rect x="20" y="380" width="960" height="54" rx="10" fill="#E6F4EE" stroke="#2E7D5B" stroke-opacity=".3"/>
 <text x="44" y="414" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="700" fill="#2E7D5B">4</text>
@@ -56,11 +56,11 @@
 <text x="44" y="600" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="700" fill="#4A55A2">1</text>
 <text x="74" y="591" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1E1B18">Motor bus</text>
 <text x="74" y="609" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#4A443D">CAN and servo-bus drivers, ros2_control plugin</text>
-<rect x="869" y="579" width="81" height="28" rx="14" fill="#fff" stroke="#4A55A2" stroke-dasharray="4 3"/>
+<rect x="869" y="579" width="81" height="28" rx="14" fill="#fff" stroke="#4A55A2"/>
 <text x="909.5" y="598" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#4A55A2">kokalos</text>
 <rect x="20" y="628" width="960" height="54" rx="10" fill="#F1F0EE" stroke="#5F5A54" stroke-opacity=".3"/>
 <text x="44" y="662" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="700" fill="#5F5A54">0</text>
 <text x="74" y="653" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1E1B18">Hardware</text>
 <text x="74" y="671" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#4A443D">MyActuator motors, Feetech servos, 7075 frame, battery, IMU</text>
-<text x="28" y="708" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#7A7268">Dashed: not written yet. Solid: exists today as a repo or a Daedalus folder.</text>
+<text x="28" y="708" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#7A7268">Solid: its own GitHub repo. Dashed: no GitHub repo yet. Repo status as of 2026-12-22.</text>
 </svg>
