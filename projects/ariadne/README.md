@@ -72,7 +72,7 @@ A dependency on a higher layer, a link to a repository that does not exist, a re
 </details>
 <details><summary>Which Daedalus branch are the facts taken from?</summary>
 
-claude/streamlined-strength-pages-256158, the branch from which the live site deploys.
+main, from which the live site deploys. The earlier branch, claude/streamlined-strength-pages-256158, was retired by Daedalus PR #39 and kept as tag archive/streamlined-strength-pages.
 
 </details>
 <!-- ariadne:study:end -->

@@ -7,7 +7,7 @@
 > This is an early, actively developed index of the Daedalus repository family. Figures come from simulation and datasheets and have not yet been validated on hardware.
 <!-- ariadne:disclaimer:end -->
 
-Designed and checked in simulation only. No physical unit has been built. Robot facts were taken from `rj2910/Daedalus` at `3b66c989` (branch `claude/streamlined-strength-pages-256158`) and the live portal on 2026-12-21.
+Designed and checked in simulation only. No physical unit has been built. Robot facts were taken from `rj2910/Daedalus` at `3b66c989` (branch `main`) and the live portal on 2026-12-21.
 
 | | Value | Source |
 |---|---|---|
@@ -24,7 +24,7 @@ Designed and checked in simulation only. No physical unit has been built. Robot 
 | Electronics | Placeholder parts only: battery 1.4 kg, driver board, computer 0.35 kg, IMU. No models have been selected. The Build page names examples (Jetson Orin Nano Super, Waveshare USB-CAN-B, BNO085), none of them tested | `spec parts; Build page, Not chosen yet` |
 | Known cost | $16,880.06 in known prices (motors and servos $16,662). This is not the full cost: machined, carbon and printed parts, battery, computer, boards, cables and covers are not yet priced | `Build page, Parts to buy, prices read 19 Dec 2026` |
 | Assembly guide | 43 steps in 7 chapters, 637 class 12.9 screws, 6 min video. No robot has yet been built from it | `Build page` |
-| Walking | Planned-step (ZMP) walker with balance feedback: 6/6 runs remain upright at 0.5 m/s, 4/6 at 0.67 m/s; the robot falls at 0.8 m/s. Learned walking (S1, S2) is developed in knossos, in simulation | `sim/walk_zmp.py; HANDOFF.md; knossos` |
+| Walking | Planned-step (ZMP) walker with balance feedback, over six weights (46.0-47.2 kg): walks at 0.5 m/s at all six and stays up under 71 % of 100 N side pushes (50 % before the re-tune); 2/6 at 0.67 m/s; falls at 0.8 m/s. Learned walking (S1, S2) is developed in knossos, in simulation; S2 reaches 1.30 m/s | `sim/walk_zmp.py; Daedalus PR #37 (8348137); knossos tools/check_zmp_walk.py (knossos PR #4); knossos S2 deploy checks (knossos PR #3)` |
 | Simulation | MuJoCo 4.2.0, 18 checked clips (walking, pushes, balance, poses, gestures, tasks, falls) | `sim/humanoid_streamlined/; sim/streamlined_clips.py` |
 
 ## Open items

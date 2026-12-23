@@ -17,7 +17,7 @@
 
 **Repository:** [rj2910/minos](https://github.com/rj2910/minos)
 
-**Status as of 2026-12-22:** Delivered (v0.4.0): validation of Daedalus's specs, catalog and corrections; the policy-contract loader (minos.contract), installable as a Python package; checks of a sim2real contract against the spec, its ONNX and MyActuator's MIT ranges (kp ≤ 500, kd ≤ 5, t_ff ±24 N·m, from spec/motor_limits.json), now including linkage motors such as the RSU cranks; the portal's types. Daedalus pins v0.4.0 and knossos v0.3.0. Outstanding: a bench test of the MIT ranges.
+**Status as of 2026-12-22:** Delivered (v0.4.0): validation of Daedalus's specs, catalog and corrections; the policy-contract loader (minos.contract), installable as a Python package; checks of a sim2real contract against the spec, its ONNX and MyActuator's MIT ranges (kp ≤ 500, kd ≤ 5, t_ff ±24 N·m, from spec/motor_limits.json), now including linkage motors such as the RSU cranks; the portal's types. Daedalus and knossos pin v0.4.0 (knossos PR #1, gains rule strict). Outstanding: a bench test of the MIT ranges.
 
 ### Summary
 

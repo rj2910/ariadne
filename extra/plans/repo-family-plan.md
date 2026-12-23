@@ -11,7 +11,7 @@
 
 Sources:
 - **Pantheon:** `mkchoithani/pantheon@main`: README, `tools/build.py`, `docs/data/pantheon.json`, `study/DAEDALUS_BRIEF.md`, `plans/k1-lessons-for-daedalus.md` and `comparisons/k1-vs-humanoid-streamlined.md`.
-- **Daedalus:** `rj2910/Daedalus`, branch **`claude/streamlined-strength-pages-256158`** (head `3b66c989`, 2026-12-19). The live site deploys from this branch. It already contains `wave6/streamlined-final-look` and is one commit behind `wave6/streamlined-humanoid`. The CAD for assembly is still being revised on `wave6/assembly-guide`.
+- **Daedalus:** `rj2910/Daedalus`, branch **`claude/streamlined-strength-pages-256158`** (head `3b66c989`, 2026-12-19). The live site deployed from this branch at the time; it was retired on 2026-12-22 (Daedalus PR #39), kept as tag `archive/streamlined-strength-pages`, and the site now deploys from `main`. It already contains `wave6/streamlined-final-look` and is one commit behind `wave6/streamlined-humanoid`. The CAD for assembly is still being revised on `wave6/assembly-guide`.
 
 ---
 

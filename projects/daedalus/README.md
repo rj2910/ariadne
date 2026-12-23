@@ -17,13 +17,13 @@
 
 **Repository:** [rj2910/Daedalus](https://github.com/rj2910/Daedalus)
 
-**Status as of 2026-12-22:** Delivered: the live portal (Understand, Design, Build, Train and deploy), which for now also remains the source of the CAD, sizing, models and training that the split repositories sync from. Outstanding: adoption of the split repositories in place of its own copies.
+**Status as of 2026-12-22:** Delivered: the live portal (Understand, Design, Build, Train and deploy), deployed from main (ff84247; the old deploy branch was retired, PR #39); re-tuned walker gains (PR #37: 71 % of 100 N pushes at 0.5 m/s over six weights, up from 50 %); the consistency check reads the streamlined model and spec from icarus v0.2.0 (PR #38). Daedalus remains the design source for the CAD, sizing, models and training that the split repositories sync from. Outstanding: removal of its own copies (sim/humanoid_streamlined is still in the tree), following the approved plan.
 
 ### Summary
 
 - React and Three.js portal: Understand, Design, Build, Train and deploy.
 - Ten stages, with an automatic check after each and a human checkpoint after each group.
-- The live site deploys from claude/streamlined-strength-pages-256158.
+- The live site deploys from main.
 
 ### Process
 
@@ -51,6 +51,7 @@
 - `corrections/`
 - `docs/`
 - `handoff/`
+- `tools/check_consistency.py + tools/icarus.lock.json (icarus v0.2.0, 7c26c91)`
 
 **Reference model:** hephaestus, but with real code
 

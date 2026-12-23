@@ -17,7 +17,7 @@
 
 **Repository:** [rj2910/icarus](https://github.com/rj2910/icarus)
 
-**Status as of 2026-12-22:** Delivered (v0.2.0): the URDF and MJCF load and match the spec in CI; mock and real ros2_control operate in motor space (ankle_a/b, waist_a/b, crank joints with kokalos's angle limits in the URDF, icarus PR #2, merged 207d471), and real mode runs on kokalos's kokalos_hardware/KokalosSystem, tested on its simulated buses. Outstanding: mujoco mode is still in joint space; finger motors in the MJCF; real gains (19 sim gains exceed the MIT range, for iapyx). echo and theseus currently pin icarus v0.1.0, which has the same model.
+**Status as of 2026-12-22:** Delivered (v0.2.0): the URDF and MJCF load and match the spec in CI; mock and real ros2_control operate in motor space (ankle_a/b, waist_a/b, crank joints with kokalos's angle limits in the URDF, icarus PR #2, merged 207d471), and real mode runs on kokalos's kokalos_hardware/KokalosSystem, tested on its simulated buses. Outstanding: mujoco mode is still in joint space; finger motors in the MJCF; real gains (19 sim gains exceed the MIT range, for iapyx). Daedalus (consistency check, Daedalus PR #38), knossos (knossos PR #2) and theseus read the model from v0.2.0 (7c26c91); echo still pins v0.1.0, which has the same model. Daedalus remains the design source.
 
 ### Summary
 

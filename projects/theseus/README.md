@@ -49,7 +49,7 @@
 - `rj2910/theseus: src/theseus/runtime.py, modes.py, guard.py, safety.py, robot.py, policy.py`
 - `src/theseus/backends/mujoco.py (the full scene.xml model, no hardware)`
 - `src/theseus/rsu.py (Daedalus engine/ankle/rsu.py, unchanged); contract.py from Daedalus PR #11's deploy/`
-- `Pins icarus v0.1.0 for the robot model (v0.2.0 has the same model)`
+- `Pins icarus v0.2.0 (7c26c91) for the robot model`
 
 **Reference model:** talos runtime and kybernetes
 
