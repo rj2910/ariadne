@@ -7,7 +7,7 @@
 
 Prepared on 2026-12-21; the movement rows were updated on 2026-12-22 from the index. K1 figures are taken from
 pantheon's [K1 study](https://github.com/mkchoithani/pantheon/blob/main/comparisons/k1-capabilities-and-specs.md).
-Streamlined figures are taken from `rj2910/Daedalus` branch `claude/streamlined-strength-pages-256158` and the live
+Streamlined figures are taken from `rj2910/Daedalus` (`3b66c989`, now part of `main`) and the live
 Design and Build pages. This version corrects two rows of pantheon's comparison; see the [errata](../../ERRATA.md).
 
 | | **K1 (ROBOTIS AI Sapiens)** | **Daedalus humanoid_streamlined** |

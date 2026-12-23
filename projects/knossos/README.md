@@ -17,12 +17,12 @@
 
 **Repository:** [rj2910/knossos](https://github.com/rj2910/knossos)
 
-**Status as of 2026-12-22:** Delivered: learned walking (S1, S2) and the planned-step walker; export_sim2real.py writes policy.onnx, policy_contract.json and sim2real.yaml, checked with minos (v0.3.0, pinned in inputs.lock.json) in CI, which passes. Outstanding: a sync with Daedalus main to bring in the MIT-range gains (PR #24) and the crank cap (PR #18), both merged; until then its robot file fails the gains rule. Also a GPU run of knossos itself (run_on_pod.sh still clones Daedalus).
+**Status as of 2026-12-22:** Delivered: learned walking (S1, S2) and the planned-step walker; synced to Daedalus main 8348137 with the MIT-range gains and crank cap, and crank-motor gains in the policy contract (ankle kp 389.5 / kd 4.83, waist kp 228.2 / kd 4.91), checked with minos v0.4.0 in strict mode (PR #1); robot model and spec from icarus v0.2.0 (PR #2); S2 deploy checks: parity to 1.6e-6 rad, 10 s in POLICY with no faults, top speed 1.30 m/s at a 1.5 m/s command (PR #3); a walker check over six weights in CI: walk at all six and at least 60 % of 24 side pushes, main passes with 71 % (PR #4); run_on_pod.sh fetches the pinned inputs after the clone (PR #5). CI passes. Outstanding: a GPU run of knossos itself (the pod script is tested locally, not yet on a pod).
 
 ### Summary
 
 - Learned walking in MJX/Brax PPO: S1 walks at 1.0 m/s; S2 (K1 ranges, 5-frame history, real motor limits) keeps every joint under rated speed and remains upright in all 750 push runs.
-- The planned-step (ZMP) walker is retained as the baseline: it remains upright at 0.5 m/s and falls at 0.8.
+- The planned-step (ZMP) walker is retained as the baseline: it walks at 0.5 m/s at all six weights (46.0-47.2 kg), stays up under 71 % of 100 N side pushes, and falls at 0.8.
 - A GPU run uses one RTX 4090 pod with a hard cap: S1 cost about $0.72 and S2 about $1.05 at $0.89/h. Weights are never committed to git.
 
 ### Process
@@ -50,7 +50,8 @@
 - `rj2910/knossos: training/locomotion/ (train.py, env.py, robot.py, motors.py, skills.py, sim2sim.py, walk_checks.py, robots/*.toml, runpod/, results/)`
 - `sim/walk_zmp.py + sim/walk_zmp_streamlined.json (planned-step walker)`
 - `sim/fall_test.py, sim/capabilities.py, sim/streamlined_clips.py (falls and the 18 clips)`
-- `tools/fetch_inputs.py pulls the robot model, spec and motor catalog (icarus, minos, iapyx) at a pinned commit`
+- `tools/fetch_inputs.py + inputs.lock.json: robot model and spec from icarus v0.2.0 (7c26c91), motor catalog and specs at pinned commits; run by runpod/run_on_pod.sh`
+- `tools/check_zmp_walk.py (CI: the walker at six weights)`
 
 **Reference model:** labyrinthos (Isaac Lab, K1 Velocity-Flat)
 
@@ -66,7 +67,7 @@ Expand each question to reveal the answer.
 
 <details><summary>How fast does the streamlined humanoid currently walk?</summary>
 
-Learned (S1/S2): 1.0 m/s on the scripted course. Planned-step walker: 0.5 m/s reliably; it falls at 0.8.
+Learned (S1/S2): 1.0 m/s on the scripted course; S2 tops out at 1.30 m/s. Planned-step walker: 0.5 m/s reliably; it falls at 0.8.
 
 </details>
 <details><summary>What did S2 improve over S1?</summary>

@@ -5,8 +5,8 @@
 > This is an early, actively developed index of the Daedalus repository family. Figures come from simulation and datasheets and have not yet been validated on hardware.
 <!-- ariadne:disclaimer:end -->
 
-This page summarises `humanoid_streamlined` on a single page. Sources: `rj2910/Daedalus` branch
-`claude/streamlined-strength-pages-256158` (head `3b66c989`, 2026-12-19), and the live
+This page summarises `humanoid_streamlined` on a single page. Sources: `rj2910/Daedalus` at
+`3b66c989` (2026-12-19, now part of `main`), and the live
 [Design](https://rj2910.github.io/Daedalus/design?robot=humanoid_streamlined) and
 [Build](https://rj2910.github.io/Daedalus/build?robot=humanoid_streamlined) pages. The CAD for assembly is still being
 revised on `wave6/assembly-guide`.
