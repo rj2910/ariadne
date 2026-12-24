@@ -17,7 +17,7 @@
 
 **Repository:** [rj2910/theseus](https://github.com/rj2910/theseus) (private)
 
-**Status as of 2026-12-22:** Delivered: S1 and S2 both complete the 21 s course on the full MuJoCo model. The crank motors run their own PD within kokalos's MIT frame (kp ≤ 500, kd ≤ 5, t_ff ±24 N m), and S2 walks 9.49 m at 500 Hz with every crank capped. Readings older than 15 ms (per motor) trigger damping before kokalos cuts torque. Outstanding: simulation only; no hardware backend, no real-time runtime, no separate stop process, no crank torque cap in training.
+**Status as of 2026-12-22:** Delivered: S1, S2 and S3a (release policies-v2, theseus PR #3) complete the 21 s course on the full MuJoCo model from icarus v0.4.0 (PR #4): S3a 9.99 m, crank peak 51.3 N m, no faults. The crank motors run their own PD within kokalos's MIT frame (kp ≤ 500, kd ≤ 5, t_ff ±24 N m), and S3a's gains all fit it. S3a needs the crank guard: with it off, a crank reaches 74.0 N m. A separate stop process (theseus-stop) holds a shared-memory lease that kokalos reads; readings older than 15 ms (per motor) trigger damping. Pins minos v0.4.0. Outstanding: simulation only; no hardware backend, no real-time runtime, no bench tests on a hoist.
 
 ### Summary
 
@@ -49,7 +49,7 @@
 - `rj2910/theseus: src/theseus/runtime.py, modes.py, guard.py, safety.py, robot.py, policy.py`
 - `src/theseus/backends/mujoco.py (the full scene.xml model, no hardware)`
 - `src/theseus/rsu.py (Daedalus engine/ankle/rsu.py, unchanged); contract.py from Daedalus PR #11's deploy/`
-- `Pins icarus v0.2.0 (7c26c91) for the robot model`
+- `Pins icarus v0.4.0 (49c8baf) and minos v0.4.0; policies/policies.lock.json names release policies-v2 (S1, S2, S3a; weights are release assets only)`
 
 **Reference model:** talos runtime and kybernetes
 
@@ -83,9 +83,9 @@ With both ankle motors stalled together, the shin is overloaded (0.9x), so push-
 A crank motor has no knowledge of the linkage. Only the runtime can convert joint torques into motor torques and limit them there.
 
 </details>
-<details><summary>Where should the stop path run?</summary>
+<details><summary>Where does the stop path run?</summary>
 
-In a separate small process with a short heartbeat lease that sets commands to zero.
+In a separate process, theseus-stop, which writes a 64-byte shared-memory lease every 5 ms; kokalos reads it, and the runtime latches DAMPING if the stop process is lost for 50 ms.
 
 </details>
 <!-- ariadne:study:end -->

@@ -17,7 +17,7 @@
 
 **Repository:** [rj2910/iapyx](https://github.com/rj2910/iapyx)
 
-**Status as of 2026-12-22:** Delivered: sizing of all 31 joints, synced to Daedalus main 6bc34b4 (iapyx PR #1): all pass 1.5x, the knee is smallest at 1.562x, and CI fails if a margin changes. Outstanding: gains from reflected inertia (no gains module yet); sizing changes still land in Daedalus first and reach iapyx at the next sync.
+**Status as of 2026-12-22:** Delivered: sizing of all 31 joints, synced to Daedalus main 6bc34b4 (iapyx PR #1): all pass 1.5x, the knee is smallest at 1.562x, and CI fails if a margin changes. Outstanding: gains from reflected inertia (no gains module yet); sizing changes still land in Daedalus first and reach iapyx at the next sync. Pending: a sync to Daedalus build round 2 (1ba3c66), where Daedalus gives the knee 1.532x; no sync PR open as of 23 Dec.
 
 ### Summary
 

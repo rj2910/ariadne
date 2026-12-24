@@ -17,7 +17,7 @@
 
 **Repository:** [rj2910/perdix](https://github.com/rj2910/perdix)
 
-**Status as of 2026-12-22:** Delivered: builds the complete robot in about 30 s; CI checks clashes in 24 poses, the bolt calculations and 8 stress cases. Outstanding: the CAD is still edited in Daedalus and synced here; PR #18's CAD changes; the hip pitch and elbow bracket stress cases are excluded from CI.
+**Status as of 2026-12-22:** Delivered: builds the complete robot in about 30 s; CI checks clashes in 24 poses, the bolt calculations and 8 stress cases. Outstanding: the CAD is still edited in Daedalus and synced here; PR #18's CAD changes; the hip pitch and elbow bracket stress cases are excluded from CI. Pending: a sync to Daedalus build round 2 (1ba3c66); no sync PR open as of 23 Dec.
 
 ### Summary
 

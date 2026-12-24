@@ -7,24 +7,24 @@
 > This is an early, actively developed index of the Daedalus repository family. Figures come from simulation and datasheets and have not yet been validated on hardware.
 <!-- ariadne:disclaimer:end -->
 
-Designed and checked in simulation only. No physical unit has been built. Robot facts were taken from `rj2910/Daedalus` at `3b66c989` (branch `main`) and the live portal on 2026-12-21.
+Designed and checked in simulation only. No physical unit has been built. Robot facts were taken from `rj2910/Daedalus` at `3b66c989 (mass, torque, electronics, cost, assembly and walking updated at 79812a6)` (branch `main`) and the live portal on 2026-12-21.
 
 | | Value | Source |
 |---|---|---|
 | Height | 1320 mm | `spec/examples/humanoid_streamlined.robot.json` |
-| Mass | 45.3 kg estimated (budget 38 kg); 47.3 kg as the sum of parts, the figure used by the motor check | `spec estimates; engine/sizing/out/humanoid_streamlined.sizing.json (iapyx)` |
+| Mass | 45.3 kg estimated (budget 38 kg); 41.6 kg of drawn parts in icarus v0.4.0; 47.3 kg as the sum of parts in iapyx's motor check (synced before build round 2) | `icarus v0.4.0 checks.json (41.645 kg); Daedalus PRs #51 and #61; engine/sizing/out/humanoid_streamlined.sizing.json (iapyx)` |
 | Joints | 31 motorised body joints; 61 revolute joints in the model (fingers coupled); 12 finger servos | `HANDOFF.md; design page` |
 | Motors | 23 MyActuator (4 X10-200, 2 RH-25, 8 X8-120, 5 X6-60, 4 X4-36-L) + 8 Feetech STS3250 (12 V) + 12 STS3032 (6 V) | `docs/plans/STREAMLINED_ORDER_LIST.md; Build page` |
 | Frame | Aluminium 7075-T6, 69 CNC parts (pelvis, brackets, rings, cranks, feet, wrists, pulleys) | `Build page, Have it made` |
 | Carbon | Tubes in the thighs and forearms; plates for the shin channels and the electronics tray | `Build page` |
 | Printed | PA12-CF: torso, back, head, palms, fingers (37 parts, about 0.94 kg). The back panel is load-bearing | `Build page, steps 25 and 43` |
 | Ankle | Parallel RSU ankle, two X8-120 motors per shank | `engine/ankle/rsu.py` |
-| Torque | All 31 joints pass 1.5x. Smallest margins: knee 1.562x, wrist pitch 1.71x, hip roll 1.76x | `engine/sizing/out/humanoid_streamlined.sizing.json (iapyx, synced to Daedalus main 6bc34b4)` |
+| Torque | All 31 joints pass 1.5x in iapyx: knee 1.562x, wrist pitch 1.71x, hip roll 1.76x. After build round 2 Daedalus gives the knee 1.532x; iapyx's sync is pending | `engine/sizing/out/humanoid_streamlined.sizing.json (iapyx, synced to Daedalus main 6bc34b4); Daedalus handoff/streamlined/HANDOFF.md (main 79812a6)` |
 | Power and buses | About 48 V battery (never above 55 V); CAN at 1 Mbit/s for 23 motors; 12 V and 6 V servo buses. X4-36-L motors are rated for 24 V and must be speed-limited on 48 V | `Build page, Connection plan` |
-| Electronics | Placeholder parts only: battery 1.4 kg, driver board, computer 0.35 kg, IMU. No models have been selected. The Build page names examples (Jetson Orin Nano Super, Waveshare USB-CAN-B, BNO085), none of them tested | `spec parts; Build page, Not chosen yet` |
-| Known cost | $16,880.06 in known prices (motors and servos $16,662). This is not the full cost: machined, carbon and printed parts, battery, computer, boards, cables and covers are not yet priced | `Build page, Parts to buy, prices read 19 Dec 2026` |
-| Assembly guide | 43 steps in 7 chapters, 637 class 12.9 screws, 6 min video. No robot has yet been built from it | `Build page` |
-| Walking | Planned-step (ZMP) walker with balance feedback, over six weights (46.0-47.2 kg): walks at 0.5 m/s at all six and stays up under 71 % of 100 N side pushes (50 % before the re-tune); 2/6 at 0.67 m/s; falls at 0.8 m/s. Learned walking (S1, S2) is developed in knossos, in simulation; S2 reaches 1.30 m/s | `sim/walk_zmp.py; Daedalus PR #37 (8348137); knossos tools/check_zmp_walk.py (knossos PR #4); knossos S2 deploy checks (knossos PR #3)` |
+| Electronics | Proposed in build round 2, nothing bought or tested: a power board (main fuse, pre-charge, 7 fused feeds, 1.0 Ω brake resistor), 12 V Bel UIQ48T20120, 6 V Pololu D24V150F6, Mean Well RSDW40G-12 for the computer, a leg power board in the pelvis and a cable drum round the waist. The NVIDIA computer kit is drawn (0.175 kg). The battery is not chosen | `Daedalus PR #51; handoff/streamlined/POWER_BOARD.md` |
+| Known cost | $16,883.65 in known prices. Rough budget about $25,000: known prices, two proposed converters with list prices, $7,250 of rough allowances and $733.39 contingency. None of the rough figures is a quote | `Build page, Rough budget; portal/src/data/costs.ts (Daedalus PRs #53 and #58)` |
+| Assembly guide | 47 steps after build round 2 (43 before). No robot has yet been built from it | `portal/src/data/assembly.json (Daedalus main 79812a6)` |
+| Walking | Planned-step (ZMP) walker with balance feedback, over six weights (46.0-47.2 kg): walks at 0.5 m/s at all six and stays up under 19 of 24 100 N side pushes on the build round 2 model (17/24 before it, 12/24 before the re-tune); falls at 0.8 m/s. Learned walking is developed in knossos, in simulation; S3a reaches 1.42 m/s | `sim/walk_zmp.py; Daedalus PRs #37 and #51; knossos tools/check_zmp_walk.py; knossos S3a deploy checks (knossos PR #10)` |
 | Simulation | MuJoCo 4.2.0, 18 checked clips (walking, pushes, balance, poses, gestures, tasks, falls) | `sim/humanoid_streamlined/; sim/streamlined_clips.py` |
 
 ## Open items
@@ -32,7 +32,7 @@ Designed and checked in simulation only. No physical unit has been built. Robot 
 - Ankle push-off requires a torque cap at about half of peak: with both ankle motors stalled together, the shin is overloaded (0.9x)
 - The finger drive (tendons, pulleys) has not been designed
 - Servo outputs require the 25-tooth spline or the manufacturer's horn
-- No 6 V or 12 V supply, fuses, wire sizes or cable routes have been defined
-- The covers are a design preview: clearance, wall thickness and fixings have not been checked
-- The knee is at 1.562x against a 1.5x target: mass must be removed before any is added
+- The 6 V and 12 V supplies, fuses, wire sizes and cable routes are proposals (Daedalus PRs #40 and #51); the electrical model flags 44 fails, 38 marginal and 45 unknown of 309 checks (PR #59), in simulation
+- The computer's plug edge has no room in the torso, and its fan intake is 2.7 mm under the right shoulder motor; the options are with the owner (Daedalus PR #51)
+- The knee is at 1.532x after build round 2 (1.562x in iapyx) against a 1.5x target: mass must be removed before any is added
 - Nothing has been verified on real hardware: prices, cooling, wiring, bearings, fatigue
