@@ -17,7 +17,7 @@
 
 **Repository:** [rj2910/Daedalus](https://github.com/rj2910/Daedalus)
 
-**Status as of 2026-12-22:** Delivered: the live portal (Understand, Design, Build, Train and deploy), deployed from main (ff84247; the old deploy branch was retired, PR #39); re-tuned walker gains (PR #37: 71 % of 100 N pushes at 0.5 m/s over six weights, up from 50 %); the consistency check reads the streamlined model and spec from icarus v0.2.0 (PR #38). Daedalus remains the design source for the CAD, sizing, models and training that the split repositories sync from. Outstanding: removal of its own copies (sim/humanoid_streamlined is still in the tree), following the approved plan.
+**Status as of 2026-12-22:** Delivered (main 79812a6): build round 2 (PR #51: power board, pelvis leg board, cable drum round the waist, brake resistor, NVIDIA computer holes; estimate 45.3 kg, knee 1.532x) and the wiring plan (PR #40); the electrical model, tools/electrical (PRs #48-#59), shown on the Build page as Power in 3D (PR #56), simulation only; a free site assistant that answers with the site's own passages, with voice (PRs #50, #52); the rough budget of about $25,000 with its split (PRs #53, #58); the finished look shows the robot as built (PR #45); links to the VR build, rj2910/Daedalus-VR (PRs #41, #43), which now has an emulated Quest 3 test (Daedalus-VR PR #1). The consistency check reads icarus v0.4.0 (PR #61), and CI fails if a robot's checks.json is stale (PR #62). Daedalus remains the design source. Archived: tags archive/streamlined-strength-pages, archive/streamlined-deploy and archive/site-before-audit-2026-12-23. Outstanding: PR #60 (the electrical model on build round 2's final parts) is open; the computer's fit in the torso is with the owner; removal of its own copies, following the approved plan.
 
 ### Summary
 
@@ -46,12 +46,13 @@
 
 ### Contents
 
-- `portal/`
+- `portal/ (pages, src/assistant/ for the site assistant, src/data/costs.ts for the rough budget)`
+- `tools/electrical/ (electrical model) and portal/src/data/power3d/`
 - `importer/`
 - `corrections/`
 - `docs/`
-- `handoff/`
-- `tools/check_consistency.py + tools/icarus.lock.json (icarus v0.2.0, 7c26c91)`
+- `handoff/ (HANDOFF.md, POWER_BOARD.md, ASSEMBLY.md)`
+- `tools/check_consistency.py + tools/icarus.lock.json (icarus v0.4.0, 49c8baf); tools/check_sim_checks.py`
 
 **Reference model:** hephaestus, but with real code
 
@@ -71,7 +72,7 @@ Understand, Design, Build, Train and deploy.
 </details>
 <details><summary>What do the humanoid's known prices add up to?</summary>
 
-$16,880.06 on the Build page (motors and servos $16,662), read 19 Dec 2026. Not the full cost.
+$16,883.65 on the Build page after build round 2. The rough budget is about $25,000, with the rest as allowances and contingency, none of them quotes.
 
 </details>
 <details><summary>What is still unpriced?</summary>

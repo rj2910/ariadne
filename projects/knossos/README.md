@@ -17,13 +17,13 @@
 
 **Repository:** [rj2910/knossos](https://github.com/rj2910/knossos)
 
-**Status as of 2026-12-22:** Delivered: learned walking (S1, S2) and the planned-step walker; synced to Daedalus main 8348137 with the MIT-range gains and crank cap, and crank-motor gains in the policy contract (ankle kp 389.5 / kd 4.83, waist kp 228.2 / kd 4.91), checked with minos v0.4.0 in strict mode (PR #1); robot model and spec from icarus v0.2.0 (PR #2); S2 deploy checks: parity to 1.6e-6 rad, 10 s in POLICY with no faults, top speed 1.30 m/s at a 1.5 m/s command (PR #3); a walker check over six weights in CI: walk at all six and at least 60 % of 24 side pushes, main passes with 71 % (PR #4); run_on_pod.sh fetches the pinned inputs after the clone (PR #5). CI passes. Outstanding: a GPU run of knossos itself (the pod script is tested locally, not yet on a pod).
+**Status as of 2026-12-22:** Delivered: learned walking (S1, S2, S3a) and the planned-step walker. S3a, the first pod run from knossos, trained with each ankle crank capped at 52.5 N m (PR #8, about $2.18): 960 of 990 push runs stay up, including 400 N (PR #9); deploy checks pass with minos v0.4.0 strict, top speed 1.42 m/s, and it walks at 40 V (PR #10). The model comes from icarus v0.4.0 (PR #12), where S3a passes sim2sim 9/9 and the capped and theseus courses. Earlier: synced to Daedalus 8348137 with the MIT-range gains and crank cap (PR #1); a six-weight walker check in CI (PR #4); the pod script fetches the pinned inputs and packs its results (PRs #5, #6). CI passes. Outstanding: a real motor; the S3a weights stay outside git (theseus release policies-v2).
 
 ### Summary
 
-- Learned walking in MJX/Brax PPO: S1 walks at 1.0 m/s; S2 (K1 ranges, 5-frame history, real motor limits) keeps every joint under rated speed and remains upright in all 750 push runs.
+- Learned walking in MJX/Brax PPO: S1 walks at 1.0 m/s; S2 adds K1 ranges, 5-frame history and real motor limits; S3a adds the 52.5 N m ankle crank cap and recovers within it (960/990 push runs, up to 400 N).
 - The planned-step (ZMP) walker is retained as the baseline: it walks at 0.5 m/s at all six weights (46.0-47.2 kg), stays up under 71 % of 100 N side pushes, and falls at 0.8.
-- A GPU run uses one RTX 4090 pod with a hard cap: S1 cost about $0.72 and S2 about $1.05 at $0.89/h. Weights are never committed to git.
+- A GPU run uses one RTX 4090 pod with a hard cap at $0.89/h: S1 cost about $0.72, S2 about $1.05 and S3a about $2.18. Weights are never committed to git.
 
 ### Process
 
@@ -50,7 +50,7 @@
 - `rj2910/knossos: training/locomotion/ (train.py, env.py, robot.py, motors.py, skills.py, sim2sim.py, walk_checks.py, robots/*.toml, runpod/, results/)`
 - `sim/walk_zmp.py + sim/walk_zmp_streamlined.json (planned-step walker)`
 - `sim/fall_test.py, sim/capabilities.py, sim/streamlined_clips.py (falls and the 18 clips)`
-- `tools/fetch_inputs.py + inputs.lock.json: robot model and spec from icarus v0.2.0 (7c26c91), motor catalog and specs at pinned commits; run by runpod/run_on_pod.sh`
+- `tools/fetch_inputs.py + inputs.lock.json: robot model and spec from icarus v0.4.0 (49c8baf), motor catalog and specs at pinned commits; run by runpod/run_on_pod.sh`
 - `tools/check_zmp_walk.py (CI: the walker at six weights)`
 
 **Reference model:** labyrinthos (Isaac Lab, K1 Velocity-Flat)
@@ -67,7 +67,7 @@ Expand each question to reveal the answer.
 
 <details><summary>How fast does the streamlined humanoid currently walk?</summary>
 
-Learned (S1/S2): 1.0 m/s on the scripted course; S2 tops out at 1.30 m/s. Planned-step walker: 0.5 m/s reliably; it falls at 0.8.
+Learned: 1.0 m/s on the scripted course; S3a tops out at 1.42 m/s (S2 1.30). Planned-step walker: 0.5 m/s reliably; it falls at 0.8.
 
 </details>
 <details><summary>What did S2 improve over S1?</summary>
@@ -77,7 +77,7 @@ Motor speed limits in training: no joint exceeds rated speed (S1's knee reached 
 </details>
 <details><summary>What does a GPU run cost?</summary>
 
-About $0.25 per 100M steps on an RTX 4090 at $0.89/h, plus ~$0.20 of setup per pod: S1 $0.72, S2 $1.05.
+About $0.25 per 100M steps on an RTX 4090 at $0.89/h, plus ~$0.20 of setup per pod: S1 $0.72, S2 $1.05, S3a about $2.18 (over its $0.89-1.78 plan, including a first start and a stopped pod).
 
 </details>
 <details><summary>What is required before paid GPU training?</summary>

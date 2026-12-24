@@ -5,7 +5,7 @@
 > This is an early, actively developed index of the Daedalus repository family. Figures come from simulation and datasheets and have not yet been validated on hardware.
 <!-- ariadne:disclaimer:end -->
 
-Prepared on 2026-12-21; the movement rows were updated on 2026-12-22 from the index. K1 figures are taken from
+Prepared on 2026-12-21; the movement rows were updated on 2026-12-22 and the cost and speed rows on 2026-12-23 from the index. K1 figures are taken from
 pantheon's [K1 study](https://github.com/mkchoithani/pantheon/blob/main/comparisons/k1-capabilities-and-specs.md).
 Streamlined figures are taken from `rj2910/Daedalus` (`3b66c989`, now part of `main`) and the live
 Design and Build pages. This version corrects two rows of pantheon's comparison; see the [errata](../../ERRATA.md).
@@ -22,8 +22,8 @@ Design and Build pages. This version corrects two rows of pantheon's comparison;
 | Bus | 6 Mbaud through an Ethernet bridge, 1 kHz sync-read | CAN at 1 Mbit/s for 23 motors; separate 12 V and 6 V servo buses |
 | Sensors / compute | IMU, Jetson Orin NX 16 GB | **Placeholder parts in the spec (computer 0.35 kg, IMU, driver board, battery 1.4 kg); no models selected.** Examples on the Build page: Jetson Orin Nano Super, BNO085 |
 | Locomotion control | Learned RL policies (Isaac Lab → ONNX) | Planned steps with balance feedback; learned policies (MJX/Brax PPO → ONNX) in simulation, in knossos |
-| Walking speed | Trained to 1.5 m/s | Planned-step walker: 0.5 m/s reliable, falls at 0.8 m/s. Learned policy S1: 1.0 m/s in simulation |
-| Known parts cost | Not published | $16,880.06 in known prices; not the full cost |
+| Walking speed | Trained to 1.5 m/s | Planned-step walker: 0.5 m/s reliable, falls at 0.8 m/s. Learned policies: 1.0 m/s on the course, S3a up to 1.42 m/s, in simulation |
+| Known parts cost | Not published | $16,883.65 in known prices; rough budget about $25,000, not a quote |
 
 **Assessment:** Daedalus has the more extensive body (8 additional joints, wrists, neck, hands and a parallel ankle). K1
 has the more mature locomotion control and operates on physical hardware. Learned walking for `humanoid_streamlined`

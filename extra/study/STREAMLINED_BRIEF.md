@@ -42,18 +42,20 @@ iapyx's sizing record, synced to Daedalus main `6bc34b4`.)
 at both ends. The 12 V and 6 V servo buses are kept separate. The X4-36-L motors are rated for 24 V and require a
 software speed limit on 48 V.
 
-**Electronics:** placeholder parts only (battery 1.4 kg, driver board, computer 0.35 kg, IMU). No models have been
-selected. The Build page lists untested examples: Jetson Orin Nano Super, Waveshare USB-CAN-B, Feetech FE-URT-2,
-Adafruit BNO085.
+**Electronics:** proposed in build round 2 (Daedalus PR #51), nothing bought or tested: a power board with main fuse,
+pre-charge, 7 fused feeds and a 1.0 Ω brake resistor; 12 V, 6 V and computer converters; a leg power board in the
+pelvis. The NVIDIA computer kit is drawn (0.175 kg). The battery is not chosen. (Updated 23 Dec 2026 from Daedalus main
+79812a6.)
 
-**Cost:** $16,880.06 in known prices (motors and servos $16,662). **This is not the full cost**: machined aluminium,
-steel pins, carbon, printed parts, battery, computer, boards, IMU, rods, e-stop, cables and covers are not yet priced.
+**Cost:** $16,883.65 in known prices. The Build page gives a rough budget of about $25,000: known prices, two proposed
+converters, $7,250 of rough allowances and $733.39 contingency. **None of the rough figures is a quote.** (Updated
+23 Dec 2026, Daedalus PRs #53 and #58.)
 
-**Assembly:** 43 steps in 7 chapters, 637 class 12.9 screws and a 6-minute video. No robot has yet been built from the
+**Assembly:** 47 steps after build round 2 (43 steps and 637 screws at 3b66c989). No robot has yet been built from the
 guide. Assembly requires two people and a hoist rated for at least 60 kg.
 
-**Movement:** ZMP-planned steps with balance feedback; no learned control. 6/6 runs remain upright at 0.5 m/s and 4/6
-at 0.67 m/s; every run falls at 0.8 m/s. 18 checked clips in MuJoCo 4.2.0. Learned walking (S1, S2) has since been
+**Movement:** ZMP-planned steps with balance feedback; no learned control. At 0.5 m/s it walks at all six
+test weights and stays up under 19 of 24 100 N side pushes on the build round 2 model; every run falls at 0.8 m/s. 18 checked clips in MuJoCo 4.2.0. Learned walking (S1, S2, S3a) has since been
 trained in simulation in [knossos](../../projects/knossos/README.md).
 
 **Open items:** ankle push-off cap (shin at 0.9x with both motors stalled), finger drive, servo splines, belt
